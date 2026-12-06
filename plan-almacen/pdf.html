@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plan de mejora de almacén</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;font:12.5pt/1.45 Barlow,Inter,sans-serif;color:#15181b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:"Barlow Condensed","Inter Display",sans-serif;line-height:1.05;margin:0}
+h1{font-size:34pt}
+h2{font-size:24pt;margin-bottom:4mm}
+h3{font-size:15pt;margin-bottom:2mm}
+p{margin:0 0 3mm}
+.pg{page-break-after:always;break-after:page}
+.pg:last-child{page-break-after:auto}
+.stripe{height:5mm;background:repeating-linear-gradient(-45deg,#ffcc00 0 6mm,#15181b 6mm 12mm);margin-bottom:6mm}
+.lead{font-size:14.5pt;color:#3b4148}
+.mut{color:#5a616a}
+.small{font-size:10.5pt;color:#5a616a}
+.sec{display:inline-block;background:#ffcc00;font:700 11pt Barlow;padding:1mm 3mm;border-radius:1mm;margin-bottom:3mm}
+.box{border:1.2pt solid #15181b;border-radius:2.5mm;padding:3.5mm 4mm;background:#fff}
+.yel{background:#fff4c2}.blu{background:#e6edff}.red{background:#fde9e4}.grn{background:#e2f5ea}.gry{background:#f3f4f6}
+.row{display:flex;gap:4mm;align-items:stretch}
+.row>*{flex:1}
+.flow{display:flex;align-items:center;gap:2mm}
+.flow .box{flex:1;text-align:center;padding:3mm 2mm;font-weight:600;font-size:11.5pt;line-height:1.2}
+.flow .box span{display:block;font-weight:400;font-size:10pt;color:#4a5058;margin-top:1mm}
+.ar{flex:none;font:700 16pt Barlow;color:#15181b}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:7mm;height:7mm;border-radius:50%;background:#d4361b;color:#fff;font:700 11pt Barlow;flex:none}
+.pinb{background:#1f5eff}.ping{background:#0f8a4f}
+.steps{display:grid;gap:2.5mm}
+.st{display:grid;grid-template-columns:8mm 42mm 1fr;gap:3mm;align-items:start;border-bottom:.6pt solid #d9dce0;padding-bottom:2.5mm}
+.st b{font-size:12.5pt}
+table{border-collapse:collapse;width:100%;font-size:11.5pt}
+th{text-align:left;font:700 12.5pt "Barlow Condensed",sans-serif;border-bottom:1.5pt solid #15181b;padding:2mm}
+td{border-bottom:.6pt solid #d9dce0;padding:2.2mm 2mm;vertical-align:top}
+.kp{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5pt solid #15181b;margin-top:5mm}
+.kp div{padding:3mm 2mm 3mm 0}
+.kp b{display:block;font:700 24pt/1 "Barlow Condensed",sans-serif}
+.kp span{font-size:10pt;color:#4a5058}
+.ladder{display:flex;align-items:flex-end;gap:4mm;margin:8mm 0 4mm;height:78mm}
+.ladder>div{flex:1;border-radius:2.5mm 2.5mm 0 0;padding:4mm;color:#15181b;display:flex;flex-direction:column;justify-content:flex-start}
+.ladder h3{font-size:19pt}
+.ladder .m{font-weight:700;font-size:11pt;margin-bottom:2mm}
+.ladder p{font-size:11pt;margin:0}
+.base{height:2mm;background:#15181b;border-radius:1mm}
+.mx{display:grid;grid-template-columns:7mm 1fr 1fr;grid-template-rows:auto auto 7mm;gap:2.5mm}
+.mx .box{font-size:11pt}
+.ax{display:flex;align-items:center;justify-content:center;font-size:10pt;color:#5a616a;font-weight:600}
+.vy{writing-mode:vertical-rl;transform:rotate(180deg)}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{position:relative;padding:1.6mm 0 1.6mm 7mm;border-bottom:.6pt solid #e3e5e8;font-size:11.5pt;break-inside:avoid}
+.chk li::before{content:"";position:absolute;left:0;top:2.6mm;width:3.6mm;height:3.6mm;border:1.2pt solid #15181b;border-radius:.6mm}
+.qg{break-inside:avoid;margin-bottom:4mm}
+.qg h3{display:flex;gap:2mm;align-items:center}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.lab{border:1pt solid #c9ccd1;border-radius:2mm;padding:2mm;background:#fff}
+.lab img{width:100%;display:block}
+.fake{border:1.4pt solid #15181b;border-radius:1.5mm;padding:2mm 3mm;background:#fff;font-size:9.5pt;line-height:1.2}
+.fake .c{font:700 17pt/1 "Barlow Condensed",sans-serif}
+.fake .d{display:inline-block;background:#15181b;color:#fff;font:700 13pt "Barlow Condensed";padding:.3mm 2mm;border-radius:.6mm;margin-top:1mm}
+.bars{display:flex;gap:.5mm;height:7mm;margin-top:1.5mm}
+.bars i{display:block;background:#15181b}
+.ok{color:#0f8a4f;font-weight:700}.no{color:#d4361b;font-weight:700}
+.eyes{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.tag{display:inline-block;font-size:10pt;font-weight:700;padding:.3mm 2mm;border-radius:1mm}
+.ta{background:#fde9e4;color:#b02a12}.tm{background:#fff4c2;color:#6b5000}
+.foot{position:fixed;bottom:-11mm;left:0;right:0;font-size:9pt;color:#8a9098;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<!-- 1 PORTADA -->
+<section class="pg">
+<div class="stripe"></div>
+<h1>Inventario al día y despachos sin error</h1>
+<p class="lead" style="margin-top:4mm">Plan de mejora en 3 fases para el almacén de material de soldadura</p>
+<div class="box yel" style="margin-top:7mm;border:0">
+<h3>En una frase</h3>
+<p style="font-size:14pt;margin:0">Hoy el stock del Haiku llega con días de atraso y los errores de diámetro o cantidad se descubren tarde. La causa no es la gente: <b>cada control depende de leer y escribir códigos a mano.</b> Proponemos ordenar primero, luego escanear y recién después integrar sistemas.</p>
+</div>
+<div class="ladder">
+<div class="yel" style="height:62%"><div class="m">Fase 0 · Mes 1</div><h3>Ordenar</h3><p>S/ 0 – 1,500<br>Tabla de códigos, ubicaciones, piloto de etiquetas</p></div>
+<div class="blu" style="height:82%"><div class="m">Fase 1 · Meses 2–4</div><h3>Escanear</h3><p>S/ 2,000 – 6,000<br>Lectores, etiquetas, factura que se lee sola</p></div>
+<div class="grn" style="height:100%"><div class="m">Fase 2 · Meses 5–9</div><h3>Integrar</h3><p>S/ 8,000 – 30,000<br>Stock en tiempo real, facturación y contabilidad conectadas</p></div>
+</div>
+<div class="base"></div>
+<div class="kp">
+<div><b>~500</b><span>SKUs con código propio</span></div>
+<div><b>1</b><span>persona en almacén</span></div>
+<div><b>3×</b><span>ingresos por semana</span></div>
+<div><b>15–20</b><span>ítems entran y salen por semana</span></div>
+<div><b>2–3</b><span>inventarios físicos al año</span></div>
+</div>
+<p class="small" style="margin-top:3mm">Cifras tomadas de la entrevista con el dueño. Los montos son referenciales para planificar, no cotizaciones. El porcentaje de error actual no se conoce: medirlo es el primer paso.</p>
+</section>
+
+<!-- 2 HOY -->
+<section class="pg">
+<span class="sec">1 · Situación actual</span>
+<h2>Cómo se mueve la mercadería hoy</h2>
+<h3>Entrada</h3>
+<div class="flow">
+<div class="box">Proveedor<span>guía + factura</span></div><div class="ar">→</div>
+<div class="box red">Conteo en puerta<span>por carretas de 10</span></div><div class="ar">→</div>
+<div class="box red">Código a mano<span>fábrica → propio</span></div><div class="ar">→</div>
+<div class="box red">Haiku<span>días después</span></div><div class="ar">→</div>
+<div class="box">Almacén<span>sin ubicación fija</span></div>
+</div>
+<h3 style="margin-top:6mm">Salida</h3>
+<div class="flow">
+<div class="box">Factura<span>filtro 1</span></div><div class="ar">→</div>
+<div class="box red">Picking<span>filtro 2</span></div><div class="ar">→</div>
+<div class="box">Carga<span>filtro 3</span></div><div class="ar">→</div>
+<div class="box">Entrega<span>filtro 4</span></div><div class="ar">→</div>
+<div class="box red">Salida Haiku<span>manual, después</span></div>
+</div>
+<p class="small" style="margin-top:2mm">En rojo: donde nacen los errores o el atraso.</p>
+
+<h3 style="margin-top:6mm">Seis puntos donde se pierde la exactitud</h3>
+<div class="steps">
+<div class="st"><span class="pin">1</span><b>Recepción</b><span>Se cuentan cajas, no se revisa código ni diámetro por línea. Un faltante o un cambio se descubre meses después.</span></div>
+<div class="st"><span class="pin">2</span><b>Traducción de código</b><span>El código de fábrica se pasa a mano al código propio. Un número mal escrito queda en el Kardex para siempre.</span></div>
+<div class="st"><span class="pin">3</span><b>Digitación tardía</b><span>Compras y ventas entran al Haiku días después, desde una sola PC. El stock que se consulta no es el real.</span></div>
+<div class="st"><span class="pin">4</span><b>Sin ubicaciones</b><span>Diámetros parecidos quedan juntos y el picking depende de la memoria del almacenero.</span></div>
+<div class="st"><span class="pin">5</span><b>Cuatro filtros iguales</b><span>Los cuatro revisan a simple vista. Si una etiqueta parecida engaña a uno, puede engañar a los cuatro.</span></div>
+<div class="st" style="border:0"><span class="pin">6</span><b>Conteo cada 4–6 meses</b><span>Cuando aparece la diferencia ya no se sabe en qué movimiento ocurrió.</span></div>
+</div>
+<div class="box gry" style="margin-top:4mm;border:0"><b>Además:</b> la caja de 25 kg se vende también por bolsa de 5 kg. Si el Haiku la registra en cajas y se vende en bolsas, el stock se desfasa aunque nadie se equivoque.</div>
+</section>
+
+<!-- 3 FILTROS + SEGMENTOS -->
+<section class="pg">
+<span class="sec">2 · Diagnóstico</span>
+<h2>Más filtros no es más control si todos miran igual</h2>
+<div class="eyes">
+<div class="box red" style="border:0">
+<h3>Hoy</h3>
+<div class="flow" style="margin:2mm 0 3mm">
+<div class="box" style="padding:2mm">a la vista</div><div class="box" style="padding:2mm">a la vista</div><div class="box" style="padding:2mm">a la vista</div><div class="box" style="padding:2mm">a la vista</div>
+</div>
+<p style="margin:0">4 personas leen la misma etiqueta. Entre <b>Ø 3.2</b> y <b>Ø 4.0</b> la caja es casi igual: el error pasa los cuatro filtros.</p>
+</div>
+<div class="box blu" style="border:0">
+<h3>Propuesta</h3>
+<div class="flow" style="margin:2mm 0 3mm">
+<div class="box" style="padding:2mm;background:#1f5eff;color:#fff;border-color:#1f5eff">escáner</div><div class="box" style="padding:2mm;background:#1f5eff;color:#fff;border-color:#1f5eff">escáner</div><div class="box" style="padding:2mm">a la vista</div><div class="box" style="padding:2mm">a la vista</div>
+</div>
+<p style="margin:0">2 lecturas por máquina (recepción y picking) que <b>bloquean</b> si el código no coincide con la guía, más 2 revisiones humanas.</p>
+</div>
+</div>
+
+<h2 style="margin-top:9mm">No todo merece el mismo control</h2>
+<p>Con una sola persona en almacén, el esfuerzo va donde está el riesgo. Segmentación propuesta, a confirmar con las ventas del Haiku:</p>
+<div class="mx">
+<div class="ax vy">Valor por unidad ↑</div>
+<div class="box red" style="border:0"><h3>B · Soldaduras especiales</h3>Inoxidables y aleaciones en latas de 4–5 kg. Lentas y caras. <b>Control:</b> conteo mensual, zona separada, 1 etiqueta por lata.</div>
+<div class="box gry" style="border:0"><h3>Caras y rápidas</h3>Si el análisis encuentra alguna, recibe el control más estricto de ambos lados.</div>
+<div></div>
+<div class="box blu" style="border:0"><h3>C · Anexos y accesorios</h3>Muchos tipos, bajo valor. <b>Control:</b> conteo trimestral, solo rótulo en el rack.</div>
+<div class="box yel" style="border:0"><h3>A · Consumibles de alto consumo</h3>Electrodos y alambres comunes, cajas de 25 kg y bolsas de 5 kg. <b>Control:</b> conteo semanal rotativo, etiqueta por caja y por bolsa.</div>
+<div></div><div class="ax" style="grid-column:2/4">Rotación (salidas por mes) →</div>
+</div>
+</section>
+
+<!-- 4 FASES -->
+<section class="pg">
+<span class="sec">3 · Plan</span>
+<h2>Tres fases: ordenar, escanear, integrar</h2>
+<p>Cada fase debe funcionar antes de pasar a la siguiente. Comprar tecnología sin orden solo automatiza el desorden.</p>
+<div class="row" style="margin-top:4mm">
+<div class="box yel" style="border:0;border-top:3mm solid #ffcc00">
+<h3>Fase 0 · Ordenar</h3><p class="small" style="color:#15181b"><b>Mes 1 · S/ 0–1,500 · Fácil</b></p>
+<ul style="padding-left:4.5mm;margin:0;font-size:11pt">
+<li>Medir errores y atraso 4 semanas (línea base)</li>
+<li>Tabla maestra: código fábrica ↔ código de barras ↔ código propio</li>
+<li>Registrar en Haiku el mismo día</li>
+<li>Mapa de ubicaciones; separar diámetros vecinos</li>
+<li>Recepción línea por línea, no solo cajas</li>
+<li>Conteo semanal de 10–15 SKUs</li>
+<li>Definir unidad: caja o kg</li>
+<li><b>Piloto con la mini impresora</b> (pág. 6)</li>
+</ul></div>
+<div class="box blu" style="border:0;border-top:3mm solid #1f5eff">
+<h3>Fase 1 · Escanear</h3><p class="small" style="color:#15181b"><b>Meses 2–4 · S/ 2,000–6,000 · Media</b></p>
+<ul style="padding-left:4.5mm;margin:0;font-size:11pt">
+<li>2 lectores: recepción y picking</li>
+<li>Usar el código de barras del fabricante cuando exista</li>
+<li>Sticker propio solo donde falte</li>
+<li>Impresora de etiquetas conectada a la PC si el volumen lo pide</li>
+<li><b>Lector de factura:</b> el XML de compra arma el ingreso al Haiku y la lista de stickers (pág. 7)</li>
+<li>Picking escaneado contra la guía</li>
+</ul></div>
+<div class="box grn" style="border:0;border-top:3mm solid #0f8a4f">
+<h3>Fase 2 · Integrar</h3><p class="small" style="color:#15181b"><b>Meses 5–9 · S/ 8,000–30,000 · Alta</b></p>
+<ul style="padding-left:4.5mm;margin:0;font-size:11pt">
+<li>Decidir: ampliar el Haiku o migrar a un sistema en la nube</li>
+<li><b>Regla:</b> la factura de venta descuenta stock sola; la compra lo suma sola</li>
+<li>Escaneo desde celular</li>
+<li>Kardex valorizado y contabilidad sin redigitar</li>
+<li>Alertas de stock mínimo</li>
+</ul></div>
+</div>
+<div class="row" style="margin-top:5mm">
+<div class="box" style="border-color:#ffcc00"><b>Al terminar Fase 0:</b> sabemos cuánto y dónde fallamos; nadie traduce códigos de memoria.</div>
+<div class="box" style="border-color:#1f5eff"><b>Al terminar Fase 1:</b> entradas y salidas validadas por máquina; Haiku al día en horas.</div>
+<div class="box" style="border-color:#0f8a4f"><b>Al terminar Fase 2:</b> stock real desde cualquier PC; inventario anual solo confirma.</div>
+</div>
+<p class="small" style="margin-top:4mm">Montos referenciales: dependen de marcas, licencias e implementación. Cotizar con 2–3 proveedores antes de las Fases 1 y 2.</p>
+</section>
+
+<!-- 5 CODIGOS -->
+<section class="pg">
+<span class="sec">4 · Decisión clave</span>
+<h2>¿Código propio o código del fabricante? Los dos</h2>
+<p class="lead">El código propio sigue siendo el "nombre oficial" del producto. El código de barras del fabricante se aprovecha para escanear sin imprimir nada.</p>
+<div class="flow" style="margin:6mm 0">
+<div class="box gry">Caja del fabricante<span>código de barras impreso</span></div><div class="ar">→</div>
+<div class="box blu">Escáner<span>lee el número</span></div><div class="ar">→</div>
+<div class="box yel">Tabla maestra<span>lo traduce</span></div><div class="ar">→</div>
+<div class="box">Código propio<span>el que usa el Haiku</span></div>
+</div>
+<table>
+<thead><tr><th style="width:26%"></th><th>Código propio</th><th>Código de barras del fabricante</th></tr></thead>
+<tbody>
+<tr><td><b>Para qué sirve</b></td><td>Facturas, Haiku, Kardex, contabilidad</td><td>Escanear rápido en recepción y picking</td></tr>
+<tr><td><b>Ventaja</b></td><td>Lo controlas tú; ordenado por familias (bloques de 500)</td><td>Ya viene impreso, no se cae, no cuesta</td></tr>
+<tr><td><b>Problema</b></td><td>Necesita sticker para poder escanearse</td><td>No todas las cajas lo traen; la bolsa de 5 kg puede no tenerlo; cada marca usa otro formato</td></tr>
+<tr><td><b>Dónde se usa</b></td><td>Siempre en documentos y sistema</td><td>Siempre que la caja lo tenga</td></tr>
+</tbody>
+</table>
+<div class="box yel" style="border:0;margin-top:6mm">
+<h3>Regla práctica</h3>
+<p style="margin:0">Se escanea el código del fabricante si existe. <b>Solo se imprime sticker propio</b> para: bolsas fraccionadas, cajas sin código de barras y rótulos de rack. Así se imprimen muchos menos stickers y hay menos que se puedan caer.</p>
+</div>
+<div class="box gry" style="border:0;margin-top:4mm">
+<b>Ojo:</b> el "código de fábrica" que aparece en la factura suele ser el código de artículo del fabricante, que no siempre es el número del código de barras. La tabla maestra debe guardar los dos.
+</div>
+</section>
+
+<!-- 6 PILOTO MINI IMPRESORA -->
+<section class="pg">
+<span class="sec">5 · Piloto Fase 0</span>
+<h2>Piloto con la mini impresora de etiquetas</h2>
+<p>Ya existe una mini impresora térmica Bluetooth con rollos de 30 × 14 mm. Sirve para probar el sistema <b>sin invertir</b> antes de la Fase 1.</p>
+<div class="cols2" style="margin-top:4mm">
+<div><div class="lab"><img src="lab1.png" alt="Etiqueta con código de barras"></div><p class="small" style="margin-top:1.5mm">Versión 1: código de barras</p></div>
+<div><div class="lab"><img src="lab2.png" alt="Etiqueta con QR"></div><p class="small" style="margin-top:1.5mm">Versión 2: código QR</p></div>
+</div>
+<table style="margin-top:4mm">
+<thead><tr><th style="width:30%">Tema</th><th>Recomendación</th></tr></thead>
+<tbody>
+<tr><td><b>Qué guarda el código</b></td><td>El código propio completo, tal como está en el Haiku, con largo fijo. No un correlativo como "005" que puede repetirse entre familias.</td></tr>
+<tr><td><b>Barras o QR</b></td><td>En 30 mm el QR se lee mejor. Pero un lector USB básico (1D) <span class="no">no lee QR</span>: hace falta un lector 2D o el celular.</td></tr>
+<tr><td><b>Diámetro</b></td><td>Lo más grande de la etiqueta, como en la versión 1. Como imprime solo en negro, para pares parecidos usar <b>fondo negro con letra blanca</b> en uno de los dos, o rollos de color.</td></tr>
+<tr><td><b>Duración</b></td><td>El papel térmico se borra con calor, luz y roce. En cajas que salen en semanas no importa; en racks, protegerlo con cinta transparente o usar rollos sintéticos.</td></tr>
+<tr><td><b>Tamaño</b></td><td>30 × 14 mm para bolsas de 5 kg. Para racks y cajas, rollos de 40 × 30 o 50 × 30 mm si el modelo los acepta.</td></tr>
+<tr><td><b>Límite</b></td><td>Imprimir una por una desde el celular está bien para rotular los ~500 SKUs una vez. Para la recepción semanal conviene imprimir por lote desde Excel.</td></tr>
+</tbody>
+</table>
+<div class="box blu" style="border:0;margin-top:4mm"><b>Prueba sugerida (2 semanas):</b> elegir 20 SKUs del grupo A con diámetros parecidos, etiquetar rack, cajas y bolsas, y escanear en cada salida con el celular. Contar cuántos errores atrapa el escaneo.</div>
+</section>
+
+<!-- 7 LECTOR DE FACTURA -->
+<section class="pg">
+<span class="sec">6 · Fase 1</span>
+<h2>La factura que se lee sola y dice qué stickers imprimir</h2>
+<p>La factura electrónica de compra llega con un archivo <b>XML</b> que trae, por cada línea, el código del fabricante, la descripción y la cantidad. Ese archivo se puede leer automáticamente (por ejemplo con Excel), sin tipear nada.</p>
+<div class="steps" style="margin-top:4mm">
+<div class="st"><span class="pin pinb">1</span><b>Llega el XML</b><span>Del correo del proveedor o del portal SUNAT.</span></div>
+<div class="st"><span class="pin pinb">2</span><b>Se traduce</b><span>La tabla maestra convierte cada código de fábrica en código propio. Si alguno no existe, se marca en rojo para darlo de alta antes de seguir.</span></div>
+<div class="st"><span class="pin pinb">3</span><b>Sale la lista de recepción</b><span>Qué debe llegar, línea por línea. Se escanea contra esta lista en la puerta.</span></div>
+<div class="st"><span class="pin pinb">4</span><b>Sale la lista de stickers</b><span>Cuántos imprimir de cada uno, según la regla de abajo.</span></div>
+<div class="st" style="border:0"><span class="pin pinb">5</span><b>Se importa al Haiku</b><span>Con lo recibido de verdad, no con lo facturado. El mismo día.</span></div>
+</div>
+<h3 style="margin-top:5mm">¿Cuántos stickers imprimir de cada uno?</h3>
+<table>
+<thead><tr><th>Tipo de producto</th><th>¿Trae código de barras?</th><th>Stickers a imprimir</th></tr></thead>
+<tbody>
+<tr><td><b>A · Caja que se vende entera</b></td><td>Sí</td><td><span class="ok">0</span> por caja (solo rótulo de rack una vez)</td></tr>
+<tr><td><b>A · Caja que se vende entera</b></td><td>No</td><td>1 por caja</td></tr>
+<tr><td><b>A · Caja que se abre en bolsas</b></td><td>—</td><td>1 por caja al recibir + 5 por caja <b>al abrirla</b>, no antes</td></tr>
+<tr><td><b>B · Lata de especial</b></td><td>Sí / No</td><td>0 / 1 por lata</td></tr>
+<tr><td><b>C · Accesorios</b></td><td>—</td><td>Solo rótulo de ubicación; no por unidad</td></tr>
+</tbody>
+</table>
+<p class="small" style="margin-top:2mm">Imprimir las bolsas recién al abrir la caja evita stickers sobrantes y que se peguen en la bolsa equivocada.</p>
+</section>
+
+<!-- 8 Y SI -->
+<section class="pg">
+<span class="sec">7 · Contingencias</span>
+<h2>¿Y si…?</h2>
+<p>Cada caso tiene una regla simple para que el almacenero no improvise.</p>
+<table style="margin-top:3mm">
+<thead><tr><th style="width:30%">Qué pasa</th><th>Qué hacer</th></tr></thead>
+<tbody>
+<tr><td><b>Se cae o se borra el sticker</b></td><td><b>No se despacha sin etiqueta.</b> Se identifica leyendo el código del fabricante en la caja contra la tabla maestra y se reimprime. Nunca se escanea "de una hoja" para salir del paso: eso anula el control. El rótulo del rack sirve de respaldo para ubicar, no para despachar.</td></tr>
+<tr><td><b>El código de la factura no está en la tabla</b></td><td>Se detiene esa línea, se da de alta el producto (código propio + fábrica + barras) y recién se recibe.</td></tr>
+<tr><td><b>Llega distinto a la factura</b></td><td>Se recibe lo que llegó, se anota la diferencia por línea y se avisa al proveedor el mismo día. Al Haiku entra lo recibido.</td></tr>
+<tr><td><b>El escáner dice "no coincide" en el picking</b></td><td>El producto vuelve al rack. Se revisa la guía y la ubicación; si el error es de la guía, la corrige quien factura.</td></tr>
+<tr><td><b>Se malogra la impresora o el lector</b></td><td>Se trabaja con la lista de recepción impresa y check manual por línea; al volver el equipo se etiqueta lo pendiente antes de despachar.</td></tr>
+<tr><td><b>Una caja de 25 kg se abre</b></td><td>Se imprimen las 5 etiquetas de bolsa en ese momento y se registra en el Haiku el paso de 1 caja a 5 bolsas.</td></tr>
+<tr><td><b>Falta el almacenero</b></td><td>El reemplazo sigue las mismas reglas: el escaneo hace que no dependa de la memoria de una persona.</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 9 KPIs + PREGUNTAS -->
+<section class="pg">
+<span class="sec">8 · Medición</span>
+<h2>Cinco números para saber si funciona</h2>
+<table>
+<thead><tr><th>Indicador</th><th>Cómo se mide</th><th>Hoy</th><th>Meta Fase 1</th></tr></thead>
+<tbody>
+<tr><td><b>Exactitud de inventario</b></td><td>% de SKUs contados donde físico = Haiku</td><td>Por medir</td><td>≥ 97 %</td></tr>
+<tr><td><b>Atraso de registro</b></td><td>Días entre documento y registro en Haiku</td><td>Varios días</td><td>Mismo día</td></tr>
+<tr><td><b>Errores de despacho</b></td><td>Despachos con ítem, diámetro o cantidad mal / total</td><td>Por medir</td><td>&lt; 0.5 %</td></tr>
+<tr><td><b>Diferencias en recepción</b></td><td>Líneas con diferencia registradas / total</td><td>No se registra</td><td>100 % registrado</td></tr>
+<tr><td><b>Cambios por error</b></td><td>Devoluciones o notas de crédito por error al mes</td><td>Por medir</td><td>A la mitad</td></tr>
+</tbody>
+</table>
+<p class="small" style="margin-top:2mm">Las metas son de partida y se ajustan con la línea base de la Fase 0.</p>
+<div class="box gry" style="border:0;margin-top:6mm">
+<h3>Nota tributaria</h3>
+<p style="margin:0;font-size:11.5pt">La RS N.° 234-2006/SUNAT regula los registros de inventario permanente (en unidades físicas o valorizado), exigidos según el nivel de ingresos. El artículo fue modificado después (p. ej. RS 226-2013/SUNAT y RS 045-2017/SUNAT), así que el umbral aplicable debe confirmarse con el contador sobre el texto vigente. Si la empresa ya está obligada al Kardex valorizado, la Fase 2 también reduce riesgo ante una fiscalización.</p>
+</div>
+</section>
+
+<!-- 10 PREGUNTAS -->
+<section class="pg">
+<span class="sec">9 · Para completar el plan</span>
+<h2>Preguntas pendientes</h2>
+<p>Las respuestas definen metas, montos y el orden exacto de las fases.</p>
+<div class="cols2">
+<div>
+<div class="qg"><h3><span class="pin ping">1</span>Objetivos</h3><ul class="chk">
+<li>¿Qué es lo que más duele hoy: stock que no cuadra, despachos errados o el tiempo de digitar?</li>
+<li>¿Cuánto se pierde al año por cambios, fletes de reenvío o mercadería que no aparece?</li>
+<li>¿Hay un tope de inversión y un plazo para ver resultados?</li>
+<li>¿La meta incluye integrar contabilidad este año o más adelante?</li>
+</ul></div>
+<div class="qg"><h3><span class="pin ping">2</span>Códigos y productos</h3><ul class="chk">
+<li>¿Qué % de cajas trae código de barras del fabricante? ¿Y las bolsas de 5 kg?</li>
+<li>¿El código de fábrica de la factura coincide con el número del código de barras?</li>
+<li>¿Un mismo producto llega de más de una marca? ¿Comparte código propio?</li>
+<li>¿Qué otros productos se fraccionan además de las cajas de 25 kg?</li>
+</ul></div>
+<div class="qg"><h3><span class="pin ping">3</span>Etiquetas</h3><ul class="chk">
+<li>Marca y modelo de la mini impresora; ¿qué tamaños de rollo acepta?</li>
+<li>¿Su app importa listas desde Excel para imprimir por lote?</li>
+<li>¿En qué cara de la caja se pega para que se vea en el rack?</li>
+</ul></div>
+</div>
+<div>
+<div class="qg"><h3><span class="pin ping">4</span>Haiku y facturación</h3><ul class="chk">
+<li>¿El Haiku importa movimientos (entradas y salidas) desde Excel o solo productos?</li>
+<li>¿Permite guardar un código alterno (el de barras) por producto?</li>
+<li>¿Cuánto cuesta otra licencia con permiso de ingreso?</li>
+<li>¿Con qué sistema se emite la factura y guía SUNAT? ¿Exporta Excel o XML?</li>
+<li>¿Los proveedores envían el XML de sus facturas por correo?</li>
+</ul></div>
+<div class="qg"><h3><span class="pin ping">5</span>Personas y almacén</h3><ul class="chk">
+<li>¿Quién digita en el Haiku hoy y cuántas horas por semana le toma?</li>
+<li>¿El almacenero usa smartphone en el trabajo? ¿Hay wifi en el almacén?</li>
+<li>¿Hay espacio para separar diámetros vecinos y una zona para especiales?</li>
+<li>Top 50 SKUs por salidas y por valor, para cerrar los grupos A/B/C.</li>
+<li>Tamaño de la empresa por ingresos (UIT), para el registro de inventario SUNAT.</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<script>
+document.querySelectorAll('.bars').forEach(b=>{let s=7,h='';for(let i=0;i<30;i++){s=s*16807%2147483647;h+='<i style="width:'+(1+s%3)+'px;opacity:'+(i%2?0:1)+'"></i>'}b.innerHTML=h});
+</script>
+</body>
+</html>
