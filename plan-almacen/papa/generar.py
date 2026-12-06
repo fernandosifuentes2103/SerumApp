@@ -24,6 +24,9 @@ q('roles','¿Cuántas horas al día pasa Edgar recibiendo y despachando, y cuán
 q('roles','Mientras Wilson no está, ¿quién cubre su trabajo de chofer y carga?','Fernando')
 q('comu','Hoy, ¿cómo le llega un pedido de ventas al almacén: correo, en persona o WhatsApp? ¿Queda escrito en algún lado?','Faustino')
 q('comu','¿Todos tienen correo de la empresa? ¿Los clientes escriben a celulares personales?','Rudy')
+q('metas','¿Hoy hay metas de venta, por vendedor o por línea? ¿Quién las revisa y cada cuánto?','Fernando')
+q('equipo','¿Cuántos despachos equivocados hubo el último mes y cuánto costó cada uno (flete de vuelta, horas, nota de crédito)?','Daniel')
+q('integ','En Sisgeco, al registrar una guía o factura, ¿se puede buscar el artículo escaneando su código de barras?','Edgar')
 q('piloto','¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino?','Fernando')
 
 def qbox(key):
@@ -167,7 +170,7 @@ svg=f"""<svg viewBox="0 0 1180 560" class="fig" role="img" aria-label="Hoy: las 
 <g class="t2"><line x1="40" y1="540" x2="100" y2="540" {sty['c']}/><text x="110" y="548" class="t2">correo</text><line x1="230" y1="540" x2="290" y2="540" {sty['p']}/><text x="300" y="548" class="t2">subir y bajar en persona</text><line x1="700" y1="540" x2="760" y2="540" {sty['w']}/><text x="770" y="548" class="t2">WhatsApp personal</text></g>
 </svg>"""
 page(f"""<h2>Cómo se comunica hoy el equipo</h2><p class="lead">No hay un canal interno: todo va por correo, subiendo y bajando en persona, o por WhatsApp personales. No queda registro de quién pidió qué, y los clientes quedan en celulares personales.</p>
-<div class="row"><div style="flex:2.1">{svg}</div><div style="flex:1">{qbox('comu')}</div></div>""")
+<div class="row"><div style="flex:2.1">{svg}<div class="rec" style="font-size:15.5pt;padding:3mm 4mm"><b>¿Hace falta Slack?</b> Por ahora no: la mitad del equipo no está frente a una computadora y todos ya usan WhatsApp. Falta que cada pedido quede registrado con su estado. Slack Pro costaría unos US$ 870 a 1,050 al año para 10 personas.</div></div><div style="flex:1">{qbox('comu')}</div></div>""")
 
 # 7 comparativa
 rows=[('Recepción','Se cuentan cajas','Cada caja se escanea contra la guía'),('Código','Escrito a mano','Sticker con QR impreso'),('Ubicación','Hay que buscar','Cada producto tiene su lugar en la app'),('Despacho','4 revisiones a ojo','El celular avisa "ALTO" si no es el pedido'),('Stock','Días de atraso y mezcla lo que no llegó','Almacén y tránsito separados, al día'),('Conteo','2 a 3 veces al año','Productos clave cada semana'),('Comunicación','Correo, en persona, WhatsApp personal','Un canal por proceso, con registro')]
@@ -238,6 +241,35 @@ tr=''.join(f'<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}<
 page(f'''<h2>Sistemas: cuatro caminos</h2><table class="cmpT sm"><thead><tr><th>Camino</th><th>Costo</th><th>Resuelve</th><th>Ojo</th></tr></thead><tbody>{tr}</tbody></table>
 <div class="row" style="margin-top:6mm"><div class="rec" style="flex:1"><b>Recomendación:</b> A desde ya, D durante el piloto, y en enero elegir entre B y C con datos. Antes de pagar los S/ 3,000, ver qué incluyen.</div><div style="flex:1">{qbox('sistemas')}</div></div>''')
 
+
+# metas
+rows=[('Ventas','Toneladas y S/ por línea','Nubefact','Semanal'),('Meses de cobertura','Stock ÷ venta del mes','Sisgeco + Nubefact','Mensual'),('Stock parado','Sin venta en 6 meses','Sisgeco','Mensual'),('Exactitud','% contado donde físico = registro','App','Semanal'),('Atraso de registro','Días entre guía y Sisgeco','Sisgeco','Semanal'),('Errores de despacho','Diámetro o cantidad equivocados','App + reclamos','Semanal'),('Pedido a despacho','% entregado en la fecha prometida','App','Semanal')]
+tr=''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>' for a,b,c,d in rows)
+page(f"""<h2>Cómo medir metas: una hoja por semana</h2><p class="lead">Pocos números, cada uno sacado de algo que ya existe. Las primeras semanas del piloto dan el punto de partida; recién ahí se ponen metas.</p>
+<div class="row"><div style="flex:2"><table class="cmpT sm"><thead><tr><th>Qué</th><th>Cómo se mide</th><th>De dónde sale</th><th>Cada cuánto</th></tr></thead><tbody>{tr}</tbody></table></div><div style="flex:1">{qbox('metas')}</div></div>""")
+# impresora y lector
+page(f"""<h2>¿Impresora grande y lector inalámbrico?</h2><p class="lead">Precios de referencia en tiendas peruanas, diciembre 2026. Se confirman al comprar.</p>
+<div class="row"><div style="flex:1.3"><table class="cmpT sm"><thead><tr><th>Equipo</th><th>Para qué</th><th>Aprox.</th></tr></thead><tbody>
+<tr><td>Impresora de escritorio (tipo Zebra ZD230)</td><td>Etiquetas más grandes que se leen de lejos</td><td style="white-space:nowrap">S/ 1,380–1,570</td></tr>
+<tr><td>Lector inalámbrico 2D</td><td>Leer el QR sin celular. Tiene que ser 2D: el 1D no lee QR</td><td style="white-space:nowrap">S/ 220–350</td></tr>
+<tr><td>Rollos</td><td>Consumible</td><td>por cotizar</td></tr>
+<tr><td><b>Total</b></td><td></td><td style="white-space:nowrap"><b>≈ S/ 1,600–1,950</b></td></tr></tbody></table></div>
+<div style="flex:1"><div class="rec" style="margin-top:0"><b>¿Se paga solo?</b> Beneficio al mes = despachos equivocados evitados × lo que cuesta cada uno, + horas de digitación ahorradas. El piloto mide cuántos errores hay con la mini impresora, que ya funciona. Si se compra algo antes, primero el lector: es lo que acelera recibir y despachar.</div>{qbox('equipo')}</div></div>""")
+# integración
+svg2="""<svg viewBox="0 0 1180 420" class="fig" role="img" aria-label="El sticker QR se lee con el lector; el lector escribe el código en la app o directo en Sisgeco. Sisgeco exporta Excel a la app; de la app a Sisgeco depende de si Sisgeco importa.">
+<defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--grn)"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker></defs>
+<g fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><rect x="10" y="155" width="260" height="110" rx="14"/><rect x="320" y="155" width="270" height="110" rx="14"/><rect x="660" y="20" width="360" height="110" rx="14"/><rect x="660" y="290" width="360" height="110" rx="14"/></g>
+<text x="30" y="203" class="t1">Sticker QR</text><text x="30" y="243" class="t2">código 1001</text>
+<text x="340" y="203" class="t1">Lector</text><text x="340" y="243" class="t2">escribe el código</text>
+<text x="680" y="68" class="t1">App del piloto</text><text x="680" y="108" class="t2">escaneo y conteo</text>
+<text x="680" y="338" class="t1">Sisgeco</text><text x="680" y="378" class="t2">campo del artículo</text>
+<g stroke="var(--ink)" stroke-width="4" fill="none" marker-end="url(#a3)"><path d="M270,210H316"/><path d="M590,195C630,195 620,75 656,75"/><path d="M590,225C630,225 620,345 656,345"/></g>
+<path d="M740,288V136" stroke="var(--grn)" stroke-width="5" fill="none" marker-end="url(#a4)"/><text x="755" y="222" class="t2" fill="var(--grn)">Excel: sí</text>
+<path d="M940,132V284" stroke="var(--red)" stroke-width="5" fill="none" stroke-dasharray="12 8" marker-end="url(#a5)"/><text x="955" y="222" class="t2" fill="var(--red)">¿importa?</text>
+</svg>"""
+page(f"""<h2>¿Se conecta con Sisgeco?</h2><p class="lead">El lector funciona como un teclado: escribe el código donde esté el cursor. Por eso sirve en la app y también directo en Sisgeco, si el QR lleva el código de Sisgeco (por ejemplo 1001).</p>
+<div class="row"><div style="flex:1.8">{svg2}</div><div style="flex:1"><div class="rec" style="margin-top:0">Evita elegir mal el diámetro al digitar. <b>No</b> evita registrar: alguien sigue ingresando la guía. Para que se registre solo, Sisgeco tiene que importar movimientos o emitir las facturas.</div>{qbox('integ')}</div></div>""")
+
 # 14 ventas online
 steps=['Web, WhatsApp, LinkedIn','Pedido único','Inventario al día','Factura sin copiar','Recojo en la fecha elegida']
 fl=''.join(f'<span>{E(s)}</span>'+('<i>→</i>' if i<len(steps)-1 else '') for i,s in enumerate(steps))
@@ -285,6 +317,7 @@ p{margin:0 0 3mm}
 .cmpT{border-collapse:collapse;width:100%;font-size:18pt;margin-top:2mm}
 .cmpT th{text-align:left;font:700 22pt "Barlow Condensed";border-bottom:3px solid var(--ink);padding:2mm 3mm}
 .cmpT td{border-bottom:1px solid var(--line);padding:2.5mm 3mm;vertical-align:top}
+.cmpT.sm td{padding:1.6mm 3mm}
 .cmpT td:first-child{font-weight:700}
 .cmpT .x{color:var(--red)}.cmpT .v{color:var(--grn);font-weight:600}
 .cmpT.sm{font-size:16pt}
@@ -324,8 +357,8 @@ doc=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="v
 open('/home/user/SerumApp/plan-almacen/papa/index.html','w').write(doc)
 # whatsapp list
 lines=[];n=1
-titles={'transito':'Mercadería en tránsito','kardex':'Kardex y SUNAT','doble':'Facturación (Nubefact)','espacio':'Compras y espacio','c1':'Recepción','c3':'Sisgeco','c8':'Remate','sistemas':'Contabilidad','web':'Web y ventas por internet','piloto':'Piloto','roles':'Roles en el equipo','comu':'Comunicación interna'}
-for k in ['transito','kardex','doble','espacio','roles','comu','c1','c3','c8','sistemas','web','piloto']:
+titles={'transito':'Mercadería en tránsito','kardex':'Kardex y SUNAT','doble':'Facturación (Nubefact)','espacio':'Compras y espacio','c1':'Recepción','c3':'Sisgeco','c8':'Remate','sistemas':'Contabilidad','web':'Web y ventas por internet','piloto':'Piloto','roles':'Roles en el equipo','comu':'Comunicación interna','metas':'Metas','equipo':'Impresora y lector','integ':'Conexión con Sisgeco'}
+for k in ['transito','kardex','doble','espacio','roles','comu','c1','c3','c8','sistemas','metas','equipo','integ','web','piloto']:
     lines.append(f'*{titles[k]}*')
     for t,w in Q[k]:
         who='¿Lo respondes tú?' if w=='Fernando' else f'¿Lo responde {w}, o tú?'

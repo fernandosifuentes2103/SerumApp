@@ -35,10 +35,19 @@
 *Contabilidad*
 17. ¿La contabilidad se lleva en Siscont? (Sisgeco ya tiene un puente para pasarle ventas y compras solas) (¿Lo responde Rocío, o tú?)
 
+*Metas*
+18. ¿Hoy hay metas de venta, por vendedor o por línea? ¿Quién las revisa y cada cuánto? (¿Lo respondes tú?)
+
+*Impresora y lector*
+19. ¿Cuántos despachos equivocados hubo el último mes y cuánto costó cada uno (flete de vuelta, horas, nota de crédito)? (¿Lo responde Daniel, o tú?)
+
+*Conexión con Sisgeco*
+20. En Sisgeco, al registrar una guía o factura, ¿se puede buscar el artículo escaneando su código de barras? (¿Lo responde Edgar, o tú?)
+
 *Web y ventas por internet*
-18. ¿Quién hizo la web y quién tiene el usuario y la clave del panel? (¿Lo responde Rudy, o tú?)
-19. ¿Qué número será el WhatsApp de la empresa, quién responde, y se publican precios o "consultar"? (¿Lo responde Charo, o tú?)
-20. ¿Solo recojo en tienda o también entrega? ¿Qué medios de pago se aceptan? ¿Aceptas tener LinkedIn y publicar? (¿Lo respondes tú?)
+21. ¿Quién hizo la web y quién tiene el usuario y la clave del panel? (¿Lo responde Rudy, o tú?)
+22. ¿Qué número será el WhatsApp de la empresa, quién responde, y se publican precios o "consultar"? (¿Lo responde Charo, o tú?)
+23. ¿Solo recojo en tienda o también entrega? ¿Qué medios de pago se aceptan? ¿Aceptas tener LinkedIn y publicar? (¿Lo respondes tú?)
 
 *Piloto*
-21. ¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino? (¿Lo respondes tú?)
+24. ¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino? (¿Lo respondes tú?)
