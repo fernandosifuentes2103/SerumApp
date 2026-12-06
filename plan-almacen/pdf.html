@@ -57,7 +57,7 @@ td{border-bottom:.6pt solid #d9dce0;padding:2.2mm 2mm;vertical-align:top}
 .qg h3{display:flex;gap:2mm;align-items:center}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .lab{border:1pt solid #c9ccd1;border-radius:2mm;padding:2mm;background:#fff}
-.lab img{width:100%;display:block}
+.lab img{width:100%;height:24mm;object-fit:contain;display:block}
 .fake{border:1.4pt solid #15181b;border-radius:1.5mm;padding:2mm 3mm;background:#fff;font-size:9.5pt;line-height:1.2}
 .fake .c{font:700 17pt/1 "Barlow Condensed",sans-serif}
 .fake .d{display:inline-block;background:#15181b;color:#fff;font:700 13pt "Barlow Condensed";padding:.3mm 2mm;border-radius:.6mm;margin-top:1mm}
@@ -244,7 +244,7 @@ td{border-bottom:.6pt solid #d9dce0;padding:2.2mm 2mm;vertical-align:top}
 <section class="pg">
 <span class="sec">5 · Piloto Fase 0</span>
 <h2>Piloto con la mini impresora de etiquetas</h2>
-<p>Ya existe una mini impresora térmica Bluetooth con rollos de 30 × 14 mm. Sirve para probar el sistema <b>sin invertir</b> antes de la Fase 1.</p>
+<p>Ya existe una mini impresora térmica Bluetooth <b>ORICO L12</b> (app LuckJingle) con 10 rollos de 30 × 14 mm: 5 blancos y 5 de colores. Sirve para probar el sistema <b>sin invertir</b> antes de la Fase 1.</p>
 <div class="cols2" style="margin-top:4mm">
 <div><div class="lab"><img src="lab1.png" alt="Etiqueta con código de barras"></div><p class="small" style="margin-top:1.5mm">Versión 1: código de barras</p></div>
 <div><div class="lab"><img src="lab2.png" alt="Etiqueta con QR"></div><p class="small" style="margin-top:1.5mm">Versión 2: código QR</p></div>
@@ -254,10 +254,10 @@ td{border-bottom:.6pt solid #d9dce0;padding:2.2mm 2mm;vertical-align:top}
 <tbody>
 <tr><td><b>Qué guarda el código</b></td><td>El código propio completo, tal como está en el Haiku, con largo fijo. No un correlativo como "005" que puede repetirse entre familias.</td></tr>
 <tr><td><b>Barras o QR</b></td><td>En 30 mm el QR se lee mejor. Pero un lector USB básico (1D) <span class="no">no lee QR</span>: hace falta un lector 2D o el celular.</td></tr>
-<tr><td><b>Diámetro</b></td><td>Lo más grande de la etiqueta, como en la versión 1. Como imprime solo en negro, para pares parecidos usar <b>fondo negro con letra blanca</b> en uno de los dos, o rollos de color.</td></tr>
-<tr><td><b>Duración</b></td><td>El papel térmico se borra con calor, luz y roce. En cajas que salen en semanas no importa; en racks, protegerlo con cinta transparente o usar rollos sintéticos.</td></tr>
-<tr><td><b>Tamaño</b></td><td>30 × 14 mm para bolsas de 5 kg. Para racks y cajas, rollos de 40 × 30 o 50 × 30 mm si el modelo los acepta.</td></tr>
-<tr><td><b>Límite</b></td><td>Imprimir una por una desde el celular está bien para rotular los ~500 SKUs una vez. Para la recepción semanal conviene imprimir por lote desde Excel.</td></tr>
+<tr><td><b>Diámetro</b></td><td>Lo más grande de la etiqueta. Usar <b>el color del rollo</b> para el diámetro: un color fijo por diámetro en las familias que se confunden (ej. 3.25 azul, 4.0 rojo).</td></tr>
+<tr><td><b>Duración</b></td><td>El papel térmico se borra con calor, luz y roce. En cajas que rotan no importa; donde dure meses, cubrir con cinta transparente.</td></tr>
+<tr><td><b>Tamaño</b></td><td>Imprime unos 12 mm de ancho: no acepta rollos más grandes. Sirve para bolsas, cajas y latas; los rótulos de rack, en hoja A4.</td></tr>
+<tr><td><b>Límite</b></td><td>Una por una desde el celular sirve para rotular los ~500 SKUs una vez. No está confirmado que la app LuckJingle importe Excel; si no, la recepción semanal pedirá una impresora conectada a la PC en la Fase 1.</td></tr>
 </tbody>
 </table>
 <div class="box blu" style="border:0;margin-top:4mm"><b>Prueba sugerida (2 semanas):</b> elegir 20 SKUs del grupo A con diámetros parecidos, etiquetar rack, cajas y bolsas, y escanear en cada salida con el celular. Contar cuántos errores atrapa el escaneo.</div>
@@ -349,8 +349,8 @@ td{border-bottom:.6pt solid #d9dce0;padding:2.2mm 2mm;vertical-align:top}
 <li>¿Qué otros productos se fraccionan además de las cajas de 25 kg?</li>
 </ul></div>
 <div class="qg"><h3><span class="pin ping">3</span>Etiquetas</h3><ul class="chk">
-<li>Marca y modelo de la mini impresora; ¿qué tamaños de rollo acepta?</li>
-<li>¿Su app importa listas desde Excel para imprimir por lote?</li>
+<li>¿Cuántos colores distintos hay en los 5 rollos de color y dónde se compran más?</li>
+<li>¿La app LuckJingle importa listas desde Excel para imprimir por lote? (revisar menú de plantillas)</li>
 <li>¿En qué cara de la caja se pega para que se vea en el rack?</li>
 </ul></div>
 </div>
