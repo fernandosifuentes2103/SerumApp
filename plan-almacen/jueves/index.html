@@ -8,7 +8,7 @@
 <style>
 /* VOICE work: propuesta interna para el gerente general, tono directo y respetuoso
    IDEA hoja de ruta de taller: franja de seguridad, rótulos de rack, checklist de visita
-   PICTURE línea de tiempo del estudio y el piloto; carriles Haiku vs piloto; Venn de selección de SKUs
+   PICTURE línea de tiempo del estudio y el piloto; carriles Sisgeico vs piloto; Venn de selección de SKUs
    COLOUR blanco / noche #121518, tinta, amarillo seguridad, azul acción, rojo fallas, verde ok
    TYPE Barlow Condensed + Barlow
    LAYOUT título y línea de tiempo arriba a todo el ancho; bandas por tema; en móvil todo apilado */
@@ -72,6 +72,7 @@ nav.scroll{display:none}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 body>.stripe:last-child{display:none}
+.noprint{display:none}
 .box,.opt,tr,.agenda li{break-inside:avoid}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -83,7 +84,7 @@ body>.stripe:last-child{display:none}
 <header class="band">
 <div class="in">
 <h1>Estudio del jueves y piloto shadow</h1>
-<p class="lead">Propuesta para el gerente general. El jueves 10 de diciembre confirmamos en el almacén lo que ya conversamos, elegimos los productos del piloto y medimos el punto de partida. Luego, durante 4 semanas, un grupo chico de SKUs se controla en paralelo al Haiku sin cambiar nada del proceso oficial.</p>
+<p class="lead">Propuesta para el gerente general. El jueves 10 de diciembre confirmamos en el almacén lo que ya conversamos, elegimos los productos del piloto y medimos el punto de partida. Luego, durante 4 semanas, un grupo chico de SKUs se controla en paralelo al Sisgeico sin cambiar nada del proceso oficial.</p>
 
 <figure class="fig" aria-label="Línea de tiempo tentativa">
 <svg class="w900" viewBox="0 0 1180 210" role="img" aria-label="Línea de tiempo: jueves 10 de diciembre estudio; semana del 14 preparar el piloto; del 21 de diciembre al 15 de enero piloto shadow de 4 semanas; semana del 18 de enero revisión y decisión.">
@@ -93,7 +94,7 @@ body>.stripe:last-child{display:none}
 <text x="40" y="60">Jue 10 dic</text><text x="250" y="60">14 al 18 dic</text><text x="560" y="60">21 dic al 15 ene</text><text x="1000" y="60">18 ene</text></g>
 <g fill="var(--ink)"><circle cx="60" cy="97" r="16"/><circle cx="280" cy="97" r="16"/><circle cx="1020" cy="97" r="16"/></g>
 <g font-size="17" fill="var(--ink)" font-weight="600"><text x="40" y="142">Estudio en almacén</text><text x="250" y="142">Preparar el piloto</text><text x="560" y="142">Piloto shadow: 4 semanas</text><text x="1000" y="142">Revisión y decisión</text></g>
-<g font-size="15" fill="var(--mut)"><text x="40" y="166">fotos, equipo, datos</text><text x="40" y="186">elegir SKUs</text><text x="250" y="166">conteo inicial</text><text x="250" y="186">rotular y probar app</text><text x="560" y="166">Haiku sigue igual; la app corre en paralelo</text><text x="560" y="186">conteo semanal de los SKUs piloto</text><text x="1000" y="166">qué mejoró, cuánto cuesta</text><text x="1000" y="186">y qué sistema conviene</text></g>
+<g font-size="15" fill="var(--mut)"><text x="40" y="166">fotos, equipo, datos</text><text x="40" y="186">elegir SKUs</text><text x="250" y="166">conteo inicial</text><text x="250" y="186">rotular y probar app</text><text x="560" y="166">Sisgeico sigue igual; la app corre en paralelo</text><text x="560" y="186">conteo semanal de los SKUs piloto</text><text x="1000" y="166">qué mejoró, cuánto cuesta</text><text x="1000" y="186">y qué sistema conviene</text></g>
 </svg>
 <figcaption>Fechas tentativas. El piloto cruza las fiestas: si la operación baja mucho, se corre una semana.</figcaption>
 </figure>
@@ -101,7 +102,7 @@ body>.stripe:last-child{display:none}
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-<a href="#sabemos">Lo que ya sabemos</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#preguntas">Preguntas</a>
+<a href="#sabemos">Lo que ya sabemos</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#preguntas">Respuestas</a>
 </nav>
 
 <section class="band" id="sabemos">
@@ -116,11 +117,12 @@ body>.stripe:last-child{display:none}
 <ul style="list-style:none;padding:0;margin:0">
 <li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">1</span><span><b>Recepción por cajas</b>, no por código y diámetro.</span></li>
 <li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">2</span><span><b>Código de fábrica traducido a mano</b> al código propio.</span></li>
-<li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">3</span><span><b>Haiku con días de atraso</b> y una sola PC con ingreso.</span></li>
+<li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">3</span><span><b>Sisgeico con días de atraso</b> y una sola PC con ingreso.</span></li>
 <li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">4</span><span><b>Sin ubicaciones fijas</b>; diámetros parecidos juntos.</span></li>
 <li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">5</span><span><b>Cuatro filtros visuales</b> que fallan juntos.</span></li>
 <li style="display:flex;padding:9px 0;border-bottom:1px solid var(--line)"><span class="pin">6</span><span><b>Conteo cada 4 a 6 meses</b>; diferencias sin rastro.</span></li>
 </ul>
+<div class="box r noprint" style="margin-top:14px"><b>Confirmado por el gerente:</b> no hay un orden establecido en el almacén, y la mayoría de errores están en los productos de más rotación, por diámetro y cantidad.</div>
 </div>
 </div>
 </section>
@@ -128,13 +130,13 @@ body>.stripe:last-child{display:none}
 <section class="band alt pb" id="agenda">
 <div class="in">
 <h2>Agenda del jueves: medio día en el almacén</h2>
-<p>Tiempos aproximados. Lo ideal es ir un día con recepción o con despachos, para verlos en vivo.</p>
+<p>Tiempos aproximados. Las conversaciones se reparten según quién esté libre.</p>
 <ol class="agenda">
 <li><span class="t">30 min<small>Inicio</small></span><div><h3>Recorrido y fotos</h3>Puerta de ingreso, zona de recepción, racks, especiales, despacho. Lista de fotos más abajo.</div></li>
-<li><span class="t">60 min<small>Observar</small></span><div><h3>Ver una recepción o un despacho real</h3>Contar pasos, tiempos y en qué momento se escribe o se lee un código. Sin intervenir.</div></li>
+<li><span class="t">60 min<small>Observar</small></span><div><h3>Ver una recepción o un despacho real</h3>Contar pasos, tiempos y en qué momento se escribe o se lee un código. Sin intervenir. No hay horario fijo: Edgar avisa si llega un camión; si no, seguimos una guía reciente paso a paso con Faustino.</div></li>
 <li><span class="t">15 min<small>por rol</small></span><div><h3>Conversación corta con cada persona</h3>Qué hace, con qué herramienta, dónde se le complica y qué cambiaría. Ver tabla de equipo.</div></li>
-<li><span class="t">30 min<small>Haiku</small></span><div><h3>Revisar el Haiku con quien lo usa</h3>Nombre exacto, versión, licencias, qué exporta a Excel. Sacar 3 reportes: maestro de productos, stock con costo, ventas de 12 meses.</div></li>
-<li><span class="t">20 min<small>Conteo</small></span><div><h3>Conteo de prueba</h3>Contar 10 SKUs y comparar con el Haiku: primera medida real de exactitud.</div></li>
+<li><span class="t">30 min<small>Sisgeico</small></span><div><h3>Revisar Sisgeico con Edgar y Rocío</h3>Versión, licencias, qué exporta a Excel y cómo se arma el Kardex. Sacar 3 reportes: maestro de productos, stock con costo, ventas de 12 meses.</div></li>
+<li><span class="t">20 min<small>Conteo</small></span><div><h3>Conteo de prueba</h3>Contar 10 SKUs y comparar con Sisgeico: primera medida real de exactitud.</div></li>
 <li><span class="t">30 min<small>Cierre</small></span><div><h3>Cierre con el gerente general</h3>Elegir los SKUs del piloto, quién lo opera y la fecha de inicio.</div></li>
 </ol>
 </div>
@@ -143,19 +145,11 @@ body>.stripe:last-child{display:none}
 <section class="band pb" id="equipo">
 <div class="in">
 <h2>Equipo y funciones: qué hace cada uno y dónde se cruza con el inventario</h2>
-<p>Lo que sabemos por la entrevista. Lo marcado <span class="tag tc">por confirmar</span> se completa el jueves.</p>
+<p>Diez personas. Las que tocan el inventario directamente son Edgar, Faustino, Daniel y Rolo. Lo marcado <span class="tag tc">por confirmar</span> se completa el jueves.</p>
 <div class="scroll" style="margin-top:12px">
 <table class="stack">
-<thead><tr><th>Rol</th><th>Qué hace hoy</th><th>Herramienta</th><th>Dónde puede nacer un error</th><th>Preguntar el jueves</th></tr></thead>
-<tbody>
-<tr><td data-l="Rol">Gerente general</td><td data-l="Qué hace">Definió los códigos propios por bloques de 500; decide compras y cambios</td><td data-l="Herramienta">Haiku (vista), experiencia</td><td data-l="Error">Depende de su memoria para equivalencias</td><td data-l="Preguntar">Qué casos de error recuerda y cuánto costaron</td></tr>
-<tr><td data-l="Rol">Facturación</td><td data-l="Qué hace">Emite factura y guía electrónica; filtro 1 de salida</td><td data-l="Herramienta">Sistema de facturación SUNAT <span class="tag tc">por confirmar</span></td><td data-l="Error">Diámetro o cantidad equivocada en la guía</td><td data-l="Preguntar">Qué sistema usa; si exporta XML o Excel</td></tr>
-<tr><td data-l="Rol">Almacenero (1)</td><td data-l="Qué hace">Saca mercadería según la guía; filtro 2; carga con el chofer</td><td data-l="Herramienta">Guía impresa, vista</td><td data-l="Error">Toma la caja vecina de otro diámetro</td><td data-l="Preguntar">Qué productos confunde más; si usa celular</td></tr>
-<tr><td data-l="Rol">Recepción en puerta</td><td data-l="Qué hace">Cuenta carretas de 10 cajas contra la guía de compra</td><td data-l="Herramienta">Guía de compra</td><td data-l="Error">Caja de menos o diámetro cambiado no detectado</td><td data-l="Preguntar">Quién es (¿el mismo almacenero?); cuánto demora</td></tr>
-<tr><td data-l="Rol">Digitación en Haiku</td><td data-l="Qué hace">Pasa compras y ventas al Haiku días después</td><td data-l="Herramienta">Haiku, 1 PC con ingreso</td><td data-l="Error">Código mal tipeado; atraso de días</td><td data-l="Preguntar">Quién digita y cuántas horas a la semana le toma</td></tr>
-<tr><td data-l="Rol">Chofer</td><td data-l="Qué hace">Filtros 3 y 4: carga y entrega contra la guía</td><td data-l="Herramienta">Guía</td><td data-l="Error">Acepta lo que le entregan sin verificar código</td><td data-l="Preguntar">Cómo resuelve diferencias con el cliente</td></tr>
-<tr><td data-l="Rol">Contabilidad</td><td data-l="Qué hace"><span class="tag tc">por confirmar</span> interna o externa</td><td data-l="Herramienta"><span class="tag tc">por confirmar</span></td><td data-l="Error">Kardex que no cuadra con lo físico</td><td data-l="Preguntar">Si lleva Kardex valorizado y en qué formato</td></tr>
-</tbody>
+<thead><tr><th>Persona</th><th>Qué hace hoy</th><th>Herramienta</th><th>Dónde puede nacer un error</th><th>Preguntar el jueves</th></tr></thead>
+<tbody><tr><td data-l="Persona">Fernando<div class="note">Gerente general</div></td><td data-l="Qué hace">Definió los códigos propios por bloques de 500; decide compras y cambios</td><td data-l="Herramienta">Sisgeico (vista), experiencia</td><td data-l="Error">Equivalencias que dependen de su memoria</td><td data-l="Preguntar">Qué errores recuerda y cuánto costaron</td></tr><tr><td data-l="Persona">Charo<div class="note">Gestión comercial y cobranzas</div></td><td data-l="Qué hace">Pedidos, precios, cobranza</td><td data-l="Herramienta"><span class="tag tc">por confirmar</span></td><td data-l="Error">Pedido con diámetro o cantidad mal tomada</td><td data-l="Preguntar">Cómo llega un pedido hasta la guía</td></tr><tr><td data-l="Persona">Génesis<div class="note">Asistente comercial</div></td><td data-l="Qué hace">Clientes mineros con precios especiales y cotizaciones, con Charo</td><td data-l="Herramienta"><span class="tag tc">por confirmar</span></td><td data-l="Error">Cotización y pedido con códigos distintos</td><td data-l="Preguntar">Qué código usa en cotizaciones</td></tr><tr><td data-l="Persona">Daniel<div class="note">Facturación y guías</div></td><td data-l="Qué hace">Emite factura y guía electrónica; filtro 1 de salida</td><td data-l="Herramienta">Nubefact</td><td data-l="Error">Diámetro o cantidad equivocada en la guía</td><td data-l="Preguntar">Si Nubefact baja XML o Excel en lote</td></tr><tr><td data-l="Persona">Edgar<div class="note">Inventario y recepción</div></td><td data-l="Qué hace">Recepción de ingresos y de despachos; control de inventario</td><td data-l="Herramienta">Sisgeico, guía de compra</td><td data-l="Error">Recepción por cajas; código traducido a mano; registro tardío</td><td data-l="Preguntar">Quién digita en Sisgeico y cuánto le toma</td></tr><tr><td data-l="Persona">Faustino<div class="note">Almacén y despacho</div></td><td data-l="Qué hace">Saca mercadería según la guía; filtro 2</td><td data-l="Herramienta">Guía impresa, vista</td><td data-l="Error">Toma la caja vecina de otro diámetro</td><td data-l="Preguntar">Qué productos confunde más</td></tr><tr><td data-l="Persona">Rolo<div class="note">Chofer y despacho</div></td><td data-l="Qué hace">Filtros 3 y 4: carga y entrega contra la guía</td><td data-l="Herramienta">Guía</td><td data-l="Error">Acepta lo que le entregan sin verificar código</td><td data-l="Preguntar">Cómo resuelve diferencias con el cliente</td></tr><tr><td data-l="Persona">Wilson<div class="note">Chofer y apoyo de carga</div></td><td data-l="Qué hace">Mueve carga; no disponible estos días</td><td data-l="Herramienta">Guía</td><td data-l="Error">Igual que Rolo</td><td data-l="Preguntar">Al volver</td></tr><tr><td data-l="Persona">Rocío<div class="note">Contadora</div></td><td data-l="Qué hace">Kardex valorizado y en unidades</td><td data-l="Herramienta"><span class="tag tc">por confirmar</span></td><td data-l="Error">Kardex que no cuadra con lo físico</td><td data-l="Preguntar">De dónde saca el Kardex; proveedor de Sisgeico</td></tr><tr><td data-l="Persona">Rudy<div class="note">Asistente contable, RR. HH. y administración</div></td><td data-l="Qué hace">Apoyo a Rocío; administración</td><td data-l="Herramienta"><span class="tag tc">por confirmar</span></td><td data-l="Error"><span class="tag tc">por confirmar</span></td><td data-l="Preguntar">Si participa en compras o en registros</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -171,17 +165,17 @@ body>.stripe:last-child{display:none}
 <tbody>
 <tr><td data-l="Punto"><span class="pin">1</span>Recepción</td><td data-l="Cómo">Ver una recepción; anotar si alguien revisa código y diámetro por línea</td><td data-l="Dato">Minutos por recepción; líneas revisadas vs. total</td></tr>
 <tr><td data-l="Punto"><span class="pin">2</span>Traducción de código</td><td data-l="Cómo">Revisar 5 guías con el código escrito a mano</td><td data-l="Dato">¿Existe una lista de equivalencias escrita?</td></tr>
-<tr><td data-l="Punto"><span class="pin">3</span>Atraso en Haiku</td><td data-l="Cómo">Comparar fecha de las últimas 10 guías con su fecha de registro</td><td data-l="Dato">Días promedio de atraso</td></tr>
+<tr><td data-l="Punto"><span class="pin">3</span>Atraso en Sisgeico</td><td data-l="Cómo">Comparar fecha de las últimas 10 guías con su fecha de registro</td><td data-l="Dato">Días promedio de atraso</td></tr>
 <tr><td data-l="Punto"><span class="pin">4</span>Ubicaciones</td><td data-l="Cómo">Fotos de racks; ver si diámetros vecinos están juntos</td><td data-l="Dato">N.º de pares confundibles juntos</td></tr>
 <tr><td data-l="Punto"><span class="pin">5</span>Filtros de salida</td><td data-l="Cómo">Ver un despacho completo; preguntar errores del último año</td><td data-l="Dato">Casos recordados y su costo (cambio, flete)</td></tr>
-<tr><td data-l="Punto"><span class="pin">6</span>Exactitud</td><td data-l="Cómo">Conteo de prueba de 10 SKUs</td><td data-l="Dato">% que coincide con el Haiku</td></tr>
+<tr><td data-l="Punto"><span class="pin">6</span>Exactitud</td><td data-l="Cómo">Conteo de prueba de 10 SKUs</td><td data-l="Dato">% que coincide con Sisgeico</td></tr>
 </tbody>
 </table>
 </div>
 <h3 style="margin-top:22px">Otros posibles cuellos a observar</h3>
 <ul class="chk cols2" style="margin-top:6px">
 <li>Pedidos urgentes que salen sin guía y se regularizan después</li>
-<li>Devoluciones y cambios: ¿vuelven al stock y al Haiku?</li>
+<li>Devoluciones y cambios: ¿vuelven al stock y al Sisgeico?</li>
 <li>Cajas abiertas: ¿se sabe cuántas bolsas quedan?</li>
 <li>Productos viejos al fondo: rotación primero en entrar, primero en salir</li>
 <li>Humedad y estado de los empaques en la zona de almacenamiento</li>
@@ -207,7 +201,7 @@ body>.stripe:last-child{display:none}
 <li>Cajas abiertas y bolsas sueltas</li>
 <li>Caja de cada marca: ¿trae código de barras del fabricante?</li>
 <li>Una guía de compra con el código propio escrito a mano</li>
-<li>Pantalla del Haiku: ingreso y reporte de stock</li>
+<li>Pantalla de Sisgeico: ingreso y reporte de stock</li>
 <li>Zona de despacho y carga al camión</li>
 <li>Rótulos o señales que ya existan</li>
 </ul>
@@ -218,26 +212,26 @@ body>.stripe:last-child{display:none}
 <div class="in g2">
 <div>
 <h2>Qué SKUs entran al piloto: los de más riesgo</h2>
-<p>Unos 15 a 20 SKUs, elegidos con el reporte del Haiku (stock, costo y ventas de 12 meses). Entran primero los que cumplen más de un criterio.</p>
+<p>Unos 15 a 20 SKUs, elegidos con el reporte de Sisgeico (stock, costo y ventas de 12 meses). Entran primero los que cumplen más de un criterio.</p>
 <table style="margin-top:10px">
 <thead><tr><th>Criterio</th><th>Por qué</th><th>Cuántos</th></tr></thead>
 <tbody>
 <tr><td>Alto valor</td><td>Inoxidables y especiales: un error cuesta más; plata inmovilizada</td><td>5 a 8</td></tr>
 <tr><td>Se venden en bolsas</td><td>Cajas de 25 kg abiertas en bolsas de 5 kg: dos unidades que confunden el stock</td><td>3 a 4 pares</td></tr>
-<tr><td>Diámetros que se confunden</td><td>Los pares que ya causaron errores con clientes</td><td>3 a 4 pares</td></tr>
+<tr><td>Alta rotación con diámetros parecidos</td><td>Según el gerente, ahí están la mayoría de errores: diámetro y cantidad</td><td>3 a 4 pares</td></tr>
 </tbody>
 </table>
 <p class="note" style="margin-top:10px">Cada par caja + bolsa cuenta como 2 SKUs.</p>
 </div>
 <figure class="fig" style="margin:0">
-<svg class="w640" viewBox="0 0 560 440" role="img" aria-label="Diagrama de tres círculos: alto valor, se venden en bolsas y diámetros que se confunden. Los SKUs en las intersecciones tienen prioridad.">
+<svg class="w640" viewBox="0 0 560 440" role="img" aria-label="Diagrama de tres círculos: alto valor, se venden en bolsas y alta rotación con diámetros parecidos. Los SKUs en las intersecciones tienen prioridad.">
 <g fill-opacity=".55" stroke="var(--ink)" stroke-width="2">
 <circle cx="200" cy="170" r="135" fill="var(--red)"/>
 <circle cx="360" cy="170" r="135" fill="var(--yel)"/>
 <circle cx="280" cy="290" r="135" fill="var(--blu)"/>
 </g>
 <g font-family="Barlow Condensed" font-weight="700" font-size="24" fill="var(--ink)" text-anchor="middle" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">
-<text x="140" y="120">Alto valor</text><text x="420" y="120">Se venden</text><text x="420" y="146">en bolsas</text><text x="280" y="395">Diámetros que</text><text x="280" y="421">se confunden</text>
+<text x="140" y="120">Alto valor</text><text x="420" y="120">Se venden</text><text x="420" y="146">en bolsas</text><text x="280" y="395">Alta rotación,</text><text x="280" y="421">diámetros parecidos</text>
 <text x="280" y="222" font-size="22">Prioridad</text><text x="280" y="246" font-size="22">máxima</text>
 </g>
 </svg>
@@ -248,26 +242,26 @@ body>.stripe:last-child{display:none}
 
 <section class="band pb" id="shadow">
 <div class="in">
-<h2>Piloto shadow: el Haiku no cambia, la app corre al lado</h2>
-<p>"Shadow" quiere decir en paralelo: el proceso oficial sigue igual y nadie deja de hacer lo que hace. Para los SKUs del piloto, además, se escanea en la app. Cada semana se comparan tres números: lo físico, el Haiku y la app.</p>
+<h2>Piloto shadow: Sisgeico no cambia, la app corre al lado</h2>
+<p>"Shadow" quiere decir en paralelo: el proceso oficial sigue igual y nadie deja de hacer lo que hace. Para los SKUs del piloto, además, se escanea en la app. Cada semana se comparan tres números: lo físico, el Sisgeico y la app.</p>
 <figure class="fig">
-<svg class="w900" viewBox="0 0 1180 300" role="img" aria-label="Dos carriles en paralelo durante 4 semanas: arriba el proceso oficial con Haiku, abajo la app piloto con escaneo. Cada semana un conteo físico compara ambos.">
+<svg class="w900" viewBox="0 0 1180 300" role="img" aria-label="Dos carriles en paralelo durante 4 semanas: arriba el proceso oficial con Sisgeico, abajo la app piloto con escaneo. Cada semana un conteo físico compara ambos.">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
 <rect x="20" y="30" width="1140" height="80" rx="10" fill="var(--pan)" stroke="var(--line)"/>
 <rect x="20" y="190" width="1140" height="80" rx="10" fill="var(--yelT)" stroke="var(--yel)" stroke-width="2"/>
-<g font-family="Barlow Condensed" font-weight="700" font-size="22" fill="var(--ink)"><text x="40" y="64">Oficial: Haiku</text><text x="40" y="224">Piloto: app + QR</text></g>
+<g font-family="Barlow Condensed" font-weight="700" font-size="22" fill="var(--ink)"><text x="40" y="64">Oficial: Sisgeico</text><text x="40" y="224">Piloto: app + QR</text></g>
 <g font-size="15" fill="var(--mut)"><text x="40" y="88">guía, factura y digitación como siempre</text><text x="40" y="248">solo SKUs piloto: escanear al recibir y despachar</text></g>
 <g stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 5">
 <line x1="460" y1="110" x2="460" y2="190"/><line x1="640" y1="110" x2="640" y2="190"/><line x1="820" y1="110" x2="820" y2="190"/><line x1="1000" y1="110" x2="1000" y2="190"/></g>
 <g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><rect x="410" y="132" width="100" height="36" rx="18"/><rect x="590" y="132" width="100" height="36" rx="18"/><rect x="770" y="132" width="100" height="36" rx="18"/><rect x="950" y="132" width="100" height="36" rx="18"/></g>
 <g font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle"><text x="460" y="155">Conteo S1</text><text x="640" y="155">Conteo S2</text><text x="820" y="155">Conteo S3</text><text x="1000" y="155">Conteo S4</text></g>
-<text x="1160" y="295" font-size="14" fill="var(--mut)" text-anchor="end">Cada conteo: físico vs. Haiku vs. app, y la causa de cada diferencia</text>
+<text x="1160" y="295" font-size="14" fill="var(--mut)" text-anchor="end">Cada conteo: físico vs. Sisgeico vs. app, y la causa de cada diferencia</text>
 </svg>
 </figure>
 <div class="g3" style="margin-top:18px">
 <div class="box"><h3>Reglas</h3><ul style="margin:0;padding-left:18px"><li>No se cambia el proceso oficial</li><li>Cada bulto piloto lleva su sticker QR</li><li>Recepción y despacho piloto se escanean</li><li>Conteo de los SKUs piloto cada semana</li><li>Toda diferencia se anota con su causa</li></ul></div>
-<div class="box"><h3>Qué medimos</h3><ul style="margin:0;padding-left:18px"><li>Exactitud: app vs. Haiku contra lo físico</li><li>Errores que el escaneo atrapó antes de salir</li><li>Días de atraso del Haiku</li><li>Minutos extra al día que le cuesta al almacenero</li></ul></div>
-<div class="box"><h3>Qué cuesta</h3><ul style="margin:0;padding-left:18px"><li>Impresora: ya la tenemos</li><li>Rollos extra: <span class="tag tc">por cotizar</span></li><li>App: ya construida, sin costo de licencia</li><li>Tiempo: lo medimos en la semana 1</li></ul></div>
+<div class="box"><h3>Qué medimos</h3><ul style="margin:0;padding-left:18px"><li>Exactitud: app vs. Sisgeico contra lo físico</li><li>Errores que el escaneo atrapó antes de salir</li><li>Días de atraso de Sisgeico</li><li>Minutos extra al día que le cuesta al almacenero</li></ul></div>
+<div class="box"><h3>Qué cuesta</h3><ul style="margin:0;padding-left:18px"><li>Impresora: ya la tenemos</li><li>Celular: el de la oficina</li><li>Rollos extra: <span class="tag tc">por cotizar</span></li><li>App: ya construida, sin costo de licencia</li><li>Tiempo: lo medimos en la semana 1</li></ul></div>
 </div>
 <p class="note" style="margin-top:12px">App del piloto: <a href="https://claude.ai/artifact/1c9ygyoy6sttX2ZtViEMSA">Almacén piloto</a>. Recibe por XML o pegando líneas, genera el Excel de stickers, verifica despachos escaneando y guarda el historial.</p>
 </div>
@@ -276,49 +270,55 @@ body>.stripe:last-child{display:none}
 <section class="band alt pb" id="opciones">
 <div class="in">
 <h2>Opciones de sistema: se decide con datos del piloto</h2>
-<p>Cuatro caminos. Los costos se completan con lo que averigüemos del Haiku y de proveedores; ninguno se compra antes de terminar el piloto.</p>
+<p>Cuatro caminos. Los costos se completan con lo que averigüemos de Sisgeico y de proveedores; ninguno se compra antes de terminar el piloto.</p>
 <div class="g2" style="margin-top:14px">
-<article class="opt" style="--c:var(--mut)"><h3>A · Haiku actual + orden</h3><dl><dt>Costo</dt><dd>Bajo: proceso y etiquetas</dd><dt>Resuelve</dt><dd>Ubicaciones, recepción por línea, conteo semanal</dd><dt>No resuelve</dt><dd>Doble digitación ni atraso</dd></dl></article>
-<article class="opt" style="--c:var(--blu)"><h3>B · Licencia adicional del Haiku</h3><dl><dt>Costo</dt><dd><span class="tag tc">por confirmar</span> con el proveedor</dd><dt>Resuelve</dt><dd>Que más de una PC pueda registrar: menos cola</dd><dt>No resuelve</dt><dd>Sigue siendo digitación manual</dd></dl></article>
-<article class="opt" style="--c:var(--grn)"><h3>C · Sistema en la nube que junte todo</h3><dl><dt>Costo</dt><dd>Suscripción mensual <span class="tag tc">por cotizar</span> + migración</dd><dt>Resuelve</dt><dd>Factura que descuenta stock sola; Kardex y contabilidad del mismo sistema</dd><dt>Riesgo</dt><dd>Cambiar de sistema de facturación y entrenar al equipo</dd></dl></article>
-<article class="opt rec" style="--c:var(--yel)"><h3>D · Software propio de inventario</h3><dl><dt>Costo</dt><dd>Bajo en dinero; alto en tiempo de quien lo mantiene</dd><dt>Resuelve</dt><dd>Lee el XML de compras y ventas, escaneo, ubicaciones, Kardex exportable a Excel</dd><dt>Límite</dt><dd>No emite comprobantes: la factura sigue en el sistema SUNAT actual</dd></dl></article>
+<article class="opt" style="--c:var(--mut)"><h3>A · Sisgeico actual + orden</h3><dl><dt>Costo</dt><dd>Bajo: proceso y etiquetas</dd><dt>Resuelve</dt><dd>Ubicaciones, recepción por línea, conteo semanal</dd><dt>No resuelve</dt><dd>Doble digitación ni atraso</dd></dl></article>
+<article class="opt" style="--c:var(--blu)"><h3>B · Licencia adicional de Sisgeico</h3><dl><dt>Costo</dt><dd>S/ 3,000 <span class="tag tc">confirmar qué incluye</span></dd><dt>Resuelve</dt><dd>Que más de una PC pueda registrar: menos cola</dd><dt>No resuelve</dt><dd>Digitación manual; sistema desactualizado y sin conexión contable</dd></dl></article>
+<article class="opt" style="--c:var(--grn)"><h3>C · Sistema en la nube que junte todo</h3><dl><dt>Costo</dt><dd>Suscripción mensual <span class="tag tc">por cotizar</span> + migración</dd><dt>Resuelve</dt><dd>Factura que descuenta stock sola; Kardex y contabilidad del mismo sistema</dd><dt>Riesgo</dt><dd>Migrar datos y entrenar al equipo; ver si conviene mantener Nubefact</dd></dl></article>
+<article class="opt rec" style="--c:var(--yel)"><h3>D · Software propio de inventario</h3><dl><dt>Costo</dt><dd>Bajo en dinero; alto en tiempo de quien lo mantiene</dd><dt>Resuelve</dt><dd>Lee los XML de compra (ya llegan por correo) y de venta (Nubefact); escaneo, ubicaciones, Kardex exportable</dd><dt>Límite</dt><dd>No emite comprobantes: la factura sigue en Nubefact</dd></dl></article>
 </div>
 <div class="g2" style="margin-top:18px">
 <div class="box b"><h3>Sobre conectar un software propio con SUNAT</h3>
 <p>Emitir facturas desde un sistema propio exige el <b>SEE desde los sistemas del contribuyente</b> (RS 097-2012/SUNAT), que pide pasar un proceso de homologación, o trabajar con un proveedor de servicios electrónicos (PSE) u operador (OSE). Es un proyecto aparte y con responsabilidad tributaria.</p>
-<p style="margin:0">Lo práctico: <b>no emitir</b> desde el software propio, sino <b>leer</b> los XML que ya genera el sistema de facturación actual. Así se conecta sin tocar la parte tributaria.</p></div>
+<p style="margin:0">Lo práctico: <b>no emitir</b> desde el software propio, sino <b>leer</b> los XML que ya genera Nubefact y los que mandan los proveedores. Así se conecta sin tocar la parte tributaria.</p></div>
 <div class="box y"><h3>Sobre el Kardex</h3>
 <p>La RS 234-2006/SUNAT regula el registro de inventario permanente (en unidades o valorizado) según el nivel de ingresos; si corresponde llevarlo electrónico, el PLE tiene su formato (13.1 para el valorizado). Normas posteriores piden identificar las existencias con códigos estándar como el GTIN, el código de barras del fabricante.</p>
-<p style="margin:0">Qué aplica a la empresa y desde cuándo lo confirma el contador. Si aplica, un software propio debe poder exportar en ese formato.</p></div>
+<p style="margin:0">Rocío ya lleva Kardex valorizado y en unidades: cualquier opción tiene que entregarle lo que hoy usa, y el formato vigente lo confirma ella.</p></div>
 </div>
-<p class="note" style="margin-top:12px"><b>Recomendación preliminar:</b> A ya, D en el piloto, y decidir entre B, C o seguir con D según los números de enero.</p>
+<p class="note" style="margin-top:12px"><b>Recomendación preliminar:</b> A ya (no hay orden establecido en el almacén: es lo primero), D en el piloto, y decidir en enero. Con Sisgeico desactualizado y sin conexión contable, pagar S/ 3,000 por otra licencia resuelve poco: conviene comparar antes con C.</p>
 </div>
 </section>
 
 <section class="band yel pb" id="preguntas">
 <div class="in">
-<h2>Lo que nos falta saber antes del jueves</h2>
-<p>Solo lo que no salió en nuestras conversaciones. Con estas respuestas el jueves se aprovecha mejor.</p>
+<h2>Respuestas del gerente y lo que queda abierto</h2>
 <div class="g2" style="margin-top:14px">
 <div>
-<h3>Sistemas y costos</h3>
-<ul class="chk">
-<li>Nombre exacto del programa de inventario ("Haiku"), proveedor y teléfono de soporte</li>
-<li>Cuánto cuesta hoy (compra, mantenimiento anual) y cuánto una licencia más con permiso de ingreso</li>
-<li>Con qué sistema se emiten facturas y guías SUNAT, y si exporta XML o Excel</li>
-<li>¿Los proveedores mandan el XML de sus facturas por correo?</li>
-<li>¿El contador es interno o externo? ¿Lleva Kardex valorizado o en unidades?</li>
-</ul>
+<h3>Ya respondido</h3>
+<table>
+<tbody>
+<tr><td>Programa de inventario</td><td><b>Sisgeico</b> (lo llamábamos "Haiku"). Desactualizado, sin conexión con contabilidad; soporte solo para lo básico. La contadora sabe quién es el proveedor.</td></tr>
+<tr><td>Licencia</td><td>S/ 3,000</td></tr>
+<tr><td>Facturación SUNAT</td><td><b>Nubefact</b></td></tr>
+<tr><td>XML de proveedores</td><td>Sí llegan por correo</td></tr>
+<tr><td>Contabilidad</td><td>Interna (Rocío). Lleva Kardex valorizado y en unidades</td></tr>
+<tr><td>Exportar a Excel</td><td>Cree que sí: se prueba el jueves</td></tr>
+<tr><td>Más errores</td><td>Productos de mayor rotación, por diámetro y por cantidades</td></tr>
+<tr><td>Celular para el piloto</td><td>1 celular de la oficina; el resto son personales</td></tr>
+<tr><td>Fotos</td><td>Autorizadas, uso interno</td></tr>
+<tr><td>Orden del almacén</td><td>No hay un orden establecido</td></tr>
+</tbody>
+</table>
 </div>
 <div>
-<h3>Para el jueves y el piloto</h3>
+<h3>Queda por confirmar el jueves</h3>
 <ul class="chk">
-<li>¿Hay recepción o despachos el jueves para verlos en vivo?</li>
-<li>¿Quién está en cada rol y puedo hablar 15 minutos con cada uno?</li>
-<li>¿Se puede sacar del Haiku en Excel: productos, stock con costo y ventas de 12 meses?</li>
-<li>¿Qué productos o clientes han tenido más errores o cambios?</li>
-<li>¿Quién operaría el piloto (almacenero) y tiene celular con cámara?</li>
-<li>¿Autorizas tomar fotos del almacén para uso interno?</li>
+<li>Los S/ 3,000: ¿precio de una licencia más o del sistema? ¿Incluye mantenimiento o actualización?</li>
+<li>Nombre y contacto del proveedor de Sisgeico (con Rocío)</li>
+<li>Con Daniel: ¿Nubefact permite bajar en lote los XML o un Excel de ventas, o solo uno por uno?</li>
+<li>Con Rocío: ¿de dónde saca hoy el Kardex: de Sisgeico o de otra hoja?</li>
+<li>Recepción sin horario fijo: pedir a Edgar que avise si llega un camión; si no, revisar una guía reciente paso a paso</li>
+<li>Quién lleva el celular de la oficina durante el piloto</li>
 </ul>
 </div>
 </div>
