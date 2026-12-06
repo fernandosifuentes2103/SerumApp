@@ -141,7 +141,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <h2>Últimos movimientos</h2>
 <div class="scroll"><table class="stack" id="hTable"></table></div>
 </section>
-<p class="note" style="margin-top:30px">Piloto con pocos ítems. Los datos se guardan en esta página y los ve quien tenga acceso. No reemplaza al Sisgeico: sirve para probar el flujo antes de escalar.</p>
+<p class="note" style="margin-top:30px">Piloto con pocos ítems. Los datos se guardan en esta página y los ve quien tenga acceso. No reemplaza al Sisgeco: sirve para probar el flujo antes de escalar.</p>
 </main>
 
 <dialog id="dlg"><h3 id="dT"></h3><p id="dB"></p><div id="dF"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="dNo">Cancelar</button><button class="p" id="dOk">Aceptar</button></div></dialog>
@@ -183,8 +183,8 @@ $('#stockList').innerHTML=ps.length?ps.map(p=>`<div class="card" data-c="${esc(p
 function showDetail(p){S.sel=p?p.codigo:null;if(!p){$('#detail').innerHTML='';return}
 const hijo=p.hijo&&S.P[p.hijo];
 $('#detail').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="code">${esc(p.codigo)}${p.codFab?' · fábrica '+esc(p.codFab):''}</div><div class="big" style="font-size:34px">${esc(p.t1||p.codigo)}</div><div>${esc(p.t2)}</div></div><div class="qty" style="font-size:40px">${esc(num(p.stock))}<small>${esc(p.unidad||'und')} en almacén</small></div></div>
-<div class="tri"><div><b>${esc(num(p.stock))}</b><span>En almacén</span></div><div><b>${esc(num(p.transito))}</b><span>En tránsito</span></div><div class="tot"><b>${esc(num(p.stock)+num(p.transito))}</b><span>Total = Sisgeico</span></div></div>
-${num(p.kgUnidad)?`<p class="note">En kg (como el Kardex de Sisgeico): almacén ${esc(kgOf(p,num(p.stock)))} kg · tránsito ${esc(kgOf(p,num(p.transito)))} kg · total <b>${esc(kgOf(p,num(p.stock)+num(p.transito)))} kg</b></p>`:'<p class="note">Falta "kg por unidad" en Productos para comparar con el Kardex.</p>'}
+<div class="tri"><div><b>${esc(num(p.stock))}</b><span>En almacén</span></div><div><b>${esc(num(p.transito))}</b><span>En tránsito</span></div><div class="tot"><b>${esc(num(p.stock)+num(p.transito))}</b><span>Total = Sisgeco</span></div></div>
+${num(p.kgUnidad)?`<p class="note">En kg (como el Kardex de Sisgeco): almacén ${esc(kgOf(p,num(p.stock)))} kg · tránsito ${esc(kgOf(p,num(p.transito)))} kg · total <b>${esc(kgOf(p,num(p.stock)+num(p.transito)))} kg</b></p>`:'<p class="note">Falta "kg por unidad" en Productos para comparar con el Kardex.</p>'}
 <div class="row" style="margin:8px 0">${p.ubic?`<span class="tag ub">Ubicación ${esc(p.ubic)}</span>`:'<span class="tag low">Sin ubicación</span>'}${p.color?`<span class="tag" style="background:${COLORS[p.color]||'#ccc'};color:#fff">Rollo ${esc(p.color)}</span>`:''}</div>
 <div class="row"><button class="p" data-a="salida">Salida</button><button data-a="entrada">Entrada</button><button data-a="contar">Contar</button><button data-a="transito">Facturado, no llega</button>${num(p.transito)?'<button class="y" data-a="llegada">Llegó camión</button>':''}<button data-a="mover">Mover</button><button data-a="reimp">Reimprimir sticker</button>${hijo?`<button class="y" data-a="abrir">Abrir 1 → ${esc(p.factor||5)} ${esc(hijo.unidad||'und')}</button>`:''}<button data-a="cerrar" aria-label="Cerrar">✕</button></div></div>`}
 
