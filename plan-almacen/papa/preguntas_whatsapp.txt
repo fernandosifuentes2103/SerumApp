@@ -1,0 +1,44 @@
+*Mercadería en tránsito*
+1. ¿Dónde anota Edgar lo que falta llegar de la compra del 30: cuaderno, Excel o de memoria? (¿Lo responde Edgar, o tú?)
+2. ¿Ventas pregunta antes de ofrecer algo de la compra del 30? ¿Cuántas veces al mes se vendió algo que aún no llegaba? (¿Lo responde Charo, o tú?)
+
+*Kardex y SUNAT*
+3. El 1001 quedó en −5 kg el 23/01: ¿por qué, y qué se hace con los saldos negativos? (¿Lo responde Rocío, o tú?)
+4. El registro de inventario para SUNAT, ¿sale de Sisgeco o se arma aparte? ¿Se presenta como libro electrónico (PLE) o se muestra solo si SUNAT lo pide? (¿Lo responde Rocío, o tú?)
+
+*Facturación (Nubefact)*
+5. ¿Nubefact permite bajar en lote los XML o un Excel de ventas, o solo uno por uno? (¿Lo responde Daniel, o tú?)
+6. ¿Cuánto se paga hoy por Nubefact y el plan incluye conexión por API? (¿Lo responde Daniel, o tú?)
+
+*Compras y espacio*
+7. ¿Cuántas toneladas se venden al mes en total? (se compran 35 a 40 t a Soldexa y se mencionaron 8 a 10 t: ¿es por semana o por mes?) (¿Lo responde Charo, o tú?)
+8. ¿Cuántas toneladas caben en el almacén y cuántas hay ahora? (¿Lo responde Edgar, o tú?)
+
+*Roles en el equipo*
+9. ¿Cuántas horas al día pasa Edgar recibiendo y despachando, y cuántas registrando en Sisgeco? (¿Lo responde Edgar, o tú?)
+10. Mientras Wilson no está, ¿quién cubre su trabajo de chofer y carga? (¿Lo respondes tú?)
+
+*Comunicación interna*
+11. Hoy, ¿cómo le llega un pedido de ventas al almacén: correo, en persona o WhatsApp? ¿Queda escrito en algún lado? (¿Lo responde Faustino, o tú?)
+12. ¿Todos tienen correo de la empresa? ¿Los clientes escriben a celulares personales? (¿Lo responde Rudy, o tú?)
+
+*Recepción*
+13. ¿A qué hora suelen llegar los camiones? ¿Edgar puede avisar si llega uno el jueves para verlo en vivo? (¿Lo responde Edgar, o tú?)
+
+*Sisgeco*
+14. Los S/ 3,000 de la licencia no coinciden con la lista de Sisgeco: ¿qué incluyen? ¿Hay cotización escrita? (¿Lo responde Rocío, o tú?)
+15. ¿Qué versión de Sisgeco está instalada, en cuántas PC, y si importa Excel o XML? (¿Lo responde Rocío, o tú?)
+
+*Remate*
+16. Hornos y lentes: marca, modelo, cantidad, estado, costo y precio mínimo de remate. ¿Hay fotos? (¿Lo responde Edgar, o tú?)
+
+*Contabilidad*
+17. ¿La contabilidad se lleva en Siscont? (Sisgeco ya tiene un puente para pasarle ventas y compras solas) (¿Lo responde Rocío, o tú?)
+
+*Web y ventas por internet*
+18. ¿Quién hizo la web y quién tiene el usuario y la clave del panel? (¿Lo responde Rudy, o tú?)
+19. ¿Qué número será el WhatsApp de la empresa, quién responde, y se publican precios o "consultar"? (¿Lo responde Charo, o tú?)
+20. ¿Solo recojo en tienda o también entrega? ¿Qué medios de pago se aceptan? ¿Aceptas tener LinkedIn y publicar? (¿Lo respondes tú?)
+
+*Piloto*
+21. ¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino? (¿Lo respondes tú?)
