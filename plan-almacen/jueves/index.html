@@ -73,6 +73,7 @@ nav.scroll{display:none}
 .g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 body>.stripe:last-child{display:none}
 .noprint{display:none}
+#transito .fig{margin-top:6px}#transito .fig svg{max-height:80mm}#transito .box{padding:10px 14px}#transito td{padding:5px 8px}
 .box,.opt,tr,.agenda li{break-inside:avoid}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -102,7 +103,7 @@ body>.stripe:last-child{display:none}
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-<a href="#sabemos">Lo que ya sabemos</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#preguntas">Respuestas</a>
+<a href="#sabemos">Lo que ya sabemos</a><a href="#transito">Dos stocks</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#preguntas">Respuestas</a>
 </nav>
 
 <section class="band" id="sabemos">
@@ -124,6 +125,47 @@ body>.stripe:last-child{display:none}
 </ul>
 <div class="box r noprint" style="margin-top:14px"><b>Confirmado por el gerente:</b> no hay un orden establecido en el almacén, y la mayoría de errores están en los productos de más rotación, por diámetro y cantidad.</div>
 </div>
+</div>
+</section>
+
+<section class="band pb" id="transito">
+<div class="in">
+<h2>Hallazgo: el Sisgeico mezcla dos stocks</h2>
+<p>La compra grande de Soldexa se factura el 30 por razones financieras. Sisgeico la suma ese día completa, pero la mercadería llega en camiones durante 10 a 12 días. Entonces el número de Sisgeico es <b>lo que hay en almacén + lo que ya se facturó y no llega</b>.</p>
+<figure class="fig"><svg class="w900" viewBox="0 0 1180 330" role="img" aria-label="Ejemplo: el 30 se factura una compra grande y Sisgeico sube de golpe; lo físico sube por camiones durante 10 a 12 días. El área entre ambas líneas es mercadería en tránsito.">
+<path d="M318.9,53.5 L1005.6,53.5 L1005.6,53.5 L1005.6,53.5 L1005.6,67.7 L948.3,67.7 L948.3,81.8 L891.1,81.8 L891.1,95.9 L833.9,95.9 L833.9,110.0 L776.7,110.0 L776.7,124.1 L719.4,124.1 L719.4,138.2 L662.2,138.2 L662.2,152.3 L605.0,152.3 L605.0,166.5 L547.8,166.5 L547.8,180.6 L490.6,180.6 L490.6,194.7 L433.3,194.7 L433.3,208.8 L376.1,208.8 L376.1,222.9 L318.9,222.9 Z" fill="var(--yelT)"/>
+<line x1="90" y1="250" x2="1120" y2="250" stroke="var(--line)" stroke-width="2"/>
+<g font-size="17" fill="var(--mut)"><line x1="90.0" y1="250" x2="90.0" y2="256" stroke="var(--mut)"/><text x="90.0" y="274" text-anchor="middle">26 ene</text><line x1="318.9" y1="250" x2="318.9" y2="256" stroke="var(--mut)"/><text x="318.9" y="274" text-anchor="middle">30 ene</text><line x1="547.8" y1="250" x2="547.8" y2="256" stroke="var(--mut)"/><text x="547.8" y="274" text-anchor="middle">3 feb</text><line x1="776.7" y1="250" x2="776.7" y2="256" stroke="var(--mut)"/><text x="776.7" y="274" text-anchor="middle">7 feb</text><line x1="1005.6" y1="250" x2="1005.6" y2="256" stroke="var(--mut)"/><text x="1005.6" y="274" text-anchor="middle">11 feb</text></g>
+<path d="M90.0,222.90322580645162 H318.8888888888889 V53.548387096774206 H1120.0" fill="none" stroke="var(--blu)" stroke-width="4"/>
+<path d="M90.0,222.90322580645162 H376.1111111111111 V208.8 H433.3 V194.7 H490.6 V180.6 H547.8 V166.5 H605.0 V152.3 H662.2 V138.2 H719.4 V124.1 H776.7 V110.0 H833.9 V95.9 H891.1 V81.8 H948.3 V67.7 H1005.6 V53.5 H1120.0" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<g font-family="Barlow Condensed" font-weight="700" font-size="22"><line x1="90" y1="28" x2="130" y2="28" stroke="var(--blu)" stroke-width="4"/><text x="140" y="35" fill="var(--blu)">Sisgeico (suma la factura del 30)</text><line x1="90" y1="62" x2="130" y2="62" stroke="var(--ink)" stroke-width="4"/><text x="140" y="69" fill="var(--ink)">Físico en almacén</text></g>
+<text x="400" y="94" font-family="Barlow Condensed" font-weight="700" font-size="26" fill="light-dark(#6b5000,#ffd84a)">En tránsito</text>
+<text x="400" y="116" font-size="18" fill="var(--mut)">facturado y pagado, aún no llega</text>
+<g font-size="18" fill="var(--ink)"><text x="376" y="245">cada escalón = 1 camión de 3 a 4 t con su guía</text></g>
+<text x="1160" y="325" font-size="16" fill="var(--mut)" text-anchor="end">Ejemplo ilustrativo con 50 t; las fechas reales cambian cada mes</text>
+</svg></figure>
+<div class="g2" style="margin-top:18px">
+<div>
+<div class="box">
+<h3>Lo que muestra el Kardex del artículo 1001</h3>
+<p class="note" style="margin-bottom:6px">PUNTO AZUL 6011 DE 1/8, enero 2026, en kg</p>
+<table style="font-size:15px"><tbody>
+<tr><td>Stock inicial</td><td style="text-align:right">4,795 kg</td></tr>
+<tr><td>Ventas del 05 al 23/01</td><td style="text-align:right">−4,800 kg</td></tr>
+<tr><td>Saldo el 23/01</td><td style="text-align:right;color:var(--red);font-weight:700">−5 kg</td></tr>
+<tr><td>Seis ingresos Soldex el 30/01</td><td style="text-align:right">+9,000 kg</td></tr>
+<tr><td>Saldo final</td><td style="text-align:right">8,995 kg</td></tr>
+</tbody></table>
+<ul style="margin:10px 0 0;padding-left:18px;font-size:15px"><li>Las salidas copian las facturas de Nubefact (F001-…): se vuelve a digitar algo que ya es electrónico.</li><li>Los 9,000 kg del 30 son lo facturado; no sabemos cuánto estaba físicamente ese día.</li><li>El −5 kg no tiene explicación todavía: <span class="tag tc">preguntar a Rocío</span></li></ul>
+</div>
+<div class="box y" style="margin-top:14px"><b>Para el jueves:</b> ¿dónde anota Edgar lo pendiente (cuaderno, Excel, memoria)? ¿Ventas pregunta antes de ofrecer algo de la compra del 30? ¿Cuántas veces al mes se vendió algo que no había llegado?</div>
+</div>
+<div>
+<div class="box r"><h3>Qué pasa hoy</h3><ul style="margin:0;padding-left:18px"><li>Edgar lleva lo pendiente de cada factura grande de forma informal ("va descargando").</li><li>Ventas no ve ese pendiente: a veces se vende algo que "llega mañana".</li><li>Cambiarlo en Sisgeico o en contabilidad es complicado; no se toca.</li></ul></div>
+<div class="box g" style="margin-top:14px"><h3>Qué hace el piloto</h3><ul style="margin:0;padding-left:18px"><li>Tres números por producto: <b>en almacén</b>, <b>en tránsito</b> y <b>total</b>. El total debe cuadrar con Sisgeico.</li><li>La factura grande entra como "en tránsito"; cada camión, con su guía, pasa a "en almacén".</li><li>Equivalencia en kg para comparar directo con el Kardex.</li><li>Solo es control interno: no cambia nada oficial.</li></ul></div>
+</div>
+</div>
+
 </div>
 </section>
 
