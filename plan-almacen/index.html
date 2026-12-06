@@ -112,10 +112,10 @@ table{font-size:14px}
 <header class="band">
 <div class="in">
 <h1>Inventario al día y despachos sin error: plan de mejora en 3 fases</h1>
-<p class="lead">Hoy el stock del Haiku llega con días de atraso y los errores de diámetro y cantidad se descubren tarde, a veces por el cliente. La causa no es la gente: es que cada control depende de leer y escribir códigos a mano. La propuesta: ordenar primero, luego escanear, y recién después integrar sistemas.</p>
+<p class="lead">Hoy el stock del Sisgeco llega con días de atraso y los errores de diámetro y cantidad se descubren tarde, a veces por el cliente. La causa no es la gente: es que cada control depende de leer y escribir códigos a mano. La propuesta: ordenar primero, luego escanear, y recién después integrar sistemas.</p>
 
 <figure class="diag" aria-label="Flujo actual de mercadería con cuellos de botella">
-<svg viewBox="0 0 1180 330" role="img" aria-label="Flujo actual: proveedor, conteo en puerta, código escrito a mano, digitación en Haiku con días de demora, almacén sin ubicaciones, factura y cuatro filtros visuales hasta el cliente. Seis puntos de falla marcados.">
+<svg viewBox="0 0 1180 330" role="img" aria-label="Flujo actual: proveedor, conteo en puerta, código escrito a mano, digitación en Sisgeco con días de demora, almacén sin ubicaciones, factura y cuatro filtros visuales hasta el cliente. Seis puntos de falla marcados.">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
 <g fill="none" stroke="currentColor" stroke-width="2" color="var(--ink)">
 <text x="20" y="28" fill="var(--mut)" stroke="none" font-size="15" font-weight="600">ENTRADA</text>
@@ -146,13 +146,13 @@ table{font-size:14px}
 <text x="310" y="76" font-weight="600">Conteo en puerta</text><text x="310" y="98" font-size="14" fill="var(--mut)">carretas de 10 cajas</text>
 <text x="540" y="76" font-weight="600">Código a mano</text><text x="540" y="98" font-size="14" fill="var(--mut)">fábrica → código propio</text>
 <text x="656" y="70" font-size="13" fill="var(--red)" font-weight="600">días</text>
-<text x="775" y="76" font-weight="600">Digitación Haiku</text><text x="775" y="98" font-size="14" fill="var(--mut)">1 PC con ingreso</text>
+<text x="775" y="76" font-weight="600">Digitación Sisgeco</text><text x="775" y="98" font-size="14" fill="var(--mut)">1 PC con ingreso</text>
 <text x="1040" y="76" font-weight="600">Almacén</text><text x="1040" y="98" font-size="14" fill="var(--mut)">sin ubicaciones fijas</text>
 <text x="105" y="244" font-weight="600">Factura + guía</text><text x="105" y="266" font-size="14" fill="var(--mut)">filtro 1: quien factura</text>
 <text x="325" y="244" font-weight="600">Picking</text><text x="325" y="266" font-size="14" fill="var(--mut)">filtro 2: almacenero</text>
 <text x="540" y="244" font-weight="600">Carga camión</text><text x="540" y="266" font-size="14" fill="var(--mut)">filtro 3: + chofer</text>
 <text x="755" y="244" font-weight="600">Entrega</text><text x="755" y="266" font-size="14" fill="var(--mut)">filtro 4: chofer</text>
-<text x="970" y="244" font-weight="600">Salida Haiku</text><text x="970" y="266" font-size="14" fill="var(--mut)">manual, después</text>
+<text x="970" y="244" font-weight="600">Salida Sisgeco</text><text x="970" y="266" font-size="14" fill="var(--mut)">manual, después</text>
 <text x="1140" y="254" font-weight="600">Cliente</text>
 </g>
 <g font-family="Barlow" font-weight="700" font-size="15" fill="#fff" text-anchor="middle">
@@ -192,28 +192,28 @@ table{font-size:14px}
 <section class="band" id="cuellos">
 <div class="in">
 <h2>Seis puntos donde se pierde la exactitud del stock</h2>
-<p>Ninguno es grave por sí solo. Juntos explican por qué el Haiku no cuadra con el físico y por qué cuesta tanto encontrar el origen de una diferencia a fin de año.</p>
+<p>Ninguno es grave por sí solo. Juntos explican por qué el Sisgeco no cuadra con el físico y por qué cuesta tanto encontrar el origen de una diferencia a fin de año.</p>
 <div class="scroll" style="margin-top:16px">
 <table class="stack">
 <thead><tr><th>Punto</th><th>Qué pasa hoy</th><th>Efecto</th><th>Causa de fondo</th><th>Prioridad</th></tr></thead>
 <tbody>
 <tr><td data-l="Punto"><span class="pin">1</span>Recepción</td><td data-l="Qué pasa hoy">Se cuentan cajas por carreta de 10 contra la guía. No se verifica ítem por ítem ni diámetro.</td><td data-l="Efecto">Faltantes o diámetros cambiados se descubren meses después</td><td data-l="Causa de fondo">Se controla cantidad total, no código + cantidad</td><td data-l="Prioridad"><span class="tag hi">Alta</span></td></tr>
 <tr><td data-l="Punto"><span class="pin">2</span>Traducción de código</td><td data-l="Qué pasa hoy">El código de fábrica se convierte a mano al código propio, escrito al costado de la guía.</td><td data-l="Efecto">Un número mal escrito queda como error permanente en el Kardex</td><td data-l="Causa de fondo">No existe una tabla de equivalencias única</td><td data-l="Prioridad"><span class="tag hi">Alta</span></td></tr>
-<tr><td data-l="Punto"><span class="pin">3</span>Digitación tardía</td><td data-l="Qué pasa hoy">Compras y ventas se pasan al Haiku días después.</td><td data-l="Efecto">El stock consultado hoy no es el real; no se integra a contabilidad</td><td data-l="Causa de fondo">Doble digitación y un solo puesto con permiso de ingreso</td><td data-l="Prioridad"><span class="tag hi">Alta</span></td></tr>
+<tr><td data-l="Punto"><span class="pin">3</span>Digitación tardía</td><td data-l="Qué pasa hoy">Compras y ventas se pasan al Sisgeco días después.</td><td data-l="Efecto">El stock consultado hoy no es el real; no se integra a contabilidad</td><td data-l="Causa de fondo">Doble digitación y un solo puesto con permiso de ingreso</td><td data-l="Prioridad"><span class="tag hi">Alta</span></td></tr>
 <tr><td data-l="Punto"><span class="pin">4</span>Almacén sin ubicaciones</td><td data-l="Qué pasa hoy">Orden por peso y rotación, pero sin dirección fija por SKU.</td><td data-l="Efecto">Productos casi iguales quedan juntos; el picking depende de la memoria</td><td data-l="Causa de fondo">No hay mapa de ubicaciones ni separación de diámetros</td><td data-l="Prioridad"><span class="tag md">Media</span></td></tr>
 <tr><td data-l="Punto"><span class="pin">5</span>Salida con 4 filtros</td><td data-l="Qué pasa hoy">Facturador, almacenero, carga y chofer revisan a la vista.</td><td data-l="Efecto">Aun así salen diámetros y cantidades equivocadas</td><td data-l="Causa de fondo">Los 4 filtros usan el mismo método, no son independientes</td><td data-l="Prioridad"><span class="tag hi">Alta</span></td></tr>
 <tr><td data-l="Punto"><span class="pin">6</span>Control periódico</td><td data-l="Qué pasa hoy">Inventario físico 2 a 3 veces al año contra el Kardex.</td><td data-l="Efecto">Diferencias sin rastro: no se sabe en qué movimiento ocurrieron</td><td data-l="Causa de fondo">Ventana de 4 a 6 meses entre conteos</td><td data-l="Prioridad"><span class="tag md">Media</span></td></tr>
 </tbody>
 </table>
 </div>
-<p class="note" style="margin-top:12px">Además: la venta fraccionada (bolsas de 5 kg sacadas de cajas de 25 kg) mezcla dos unidades de medida. Si el Haiku registra en cajas y se vende en bolsas, el stock se desfasa aunque nadie se equivoque.</p>
+<p class="note" style="margin-top:12px">Además: la venta fraccionada (bolsas de 5 kg sacadas de cajas de 25 kg) mezcla dos unidades de medida. Si el Sisgeco registra en cajas y se vende en bolsas, el stock se desfasa aunque nadie se equivoque.</p>
 </div>
 </section>
 
 <section class="band yel" id="segmentos">
 <div class="in">
 <h2>No todo merece el mismo control</h2>
-<p class="lead">Con una sola persona en almacén, el esfuerzo tiene que ir donde está el riesgo. Propuesta de segmentación por valor y rotación (a confirmar con los datos de venta del Haiku).</p>
+<p class="lead">Con una sola persona en almacén, el esfuerzo tiene que ir donde está el riesgo. Propuesta de segmentación por valor y rotación (a confirmar con los datos de venta del Sisgeco).</p>
 <div class="mx" role="img" aria-label="Matriz de valor contra rotación con tres grupos de productos">
 <div class="ax axy">Valor por unidad →</div>
 <div class="cell c-b"><h3>B · Soldaduras especiales</h3><p>Inoxidables y aleaciones en latas de 4–5 kg. Rotación lenta, valor alto. Riesgo: plata inmovilizada y pérdidas caras. Conteo mensual, zona separada, nunca se abren.</p></div>
@@ -235,13 +235,13 @@ table{font-size:14px}
 <h3>Fase 0 · Ordenar</h3>
 <div class="meta"><span>Mes 1</span><span>S/ 0 – 1,500</span><span>Complejidad baja</span></div>
 <ul>
-<li><b>Medir la línea base:</b> registrar 4 semanas de errores de entrada, despacho y días de atraso en el Haiku.</li>
+<li><b>Medir la línea base:</b> registrar 4 semanas de errores de entrada, despacho y días de atraso en el Sisgeco.</li>
 <li><b>Tabla maestra de equivalencias</b> en Excel: código de fábrica ↔ código propio ↔ descripción ↔ diámetro ↔ unidad. Una sola fuente; nadie traduce de memoria.</li>
-<li><b>Regla de registro el mismo día:</b> compras y ventas al Haiku antes del cierre.</li>
+<li><b>Regla de registro el mismo día:</b> compras y ventas al Sisgeco antes del cierre.</li>
 <li><b>Mapa de ubicaciones</b> (rack-nivel-posición) y separar físicamente diámetros vecinos de un mismo producto.</li>
 <li><b>Recepción ítem por ítem:</b> checklist que obliga a anotar código y cantidad por línea, no solo total de cajas.</li>
 <li><b>Conteo cíclico:</b> 10–15 SKUs por semana según segmento, en lugar de esperar al inventario semestral.</li>
-<li><b>Unidad de medida:</b> definir en el Haiku si el ítem fraccionable se maneja en kg o en bolsas.</li>
+<li><b>Unidad de medida:</b> definir en el Sisgeco si el ítem fraccionable se maneja en kg o en bolsas.</li>
 </ul>
 <p class="out"><b>Resultado:</b> se sabe cuánto se falla y dónde; el error de traducción de código desaparece.</p>
 </article>
@@ -252,17 +252,17 @@ table{font-size:14px}
 <li><b>Etiqueta propia</b> con código de barras, código interno y diámetro en grande con color por diámetro (ver abajo).</li>
 <li><b>Impresora térmica de etiquetas</b> y 2 lectores de código de barras (uno en recepción, uno inalámbrico para picking).</li>
 <li><b>Usar el código de barras del fabricante</b> cuando la caja lo traiga: se agrega a la tabla maestra y no hace falta reetiquetar.</li>
-<li><b>Ingreso desde el XML:</b> la factura electrónica de compra ya trae códigos y cantidades. Un Excel que la convierta al formato de importación del Haiku elimina la digitación.</li>
+<li><b>Ingreso desde el XML:</b> la factura electrónica de compra ya trae códigos y cantidades. Un Excel que la convierta al formato de importación del Sisgeco elimina la digitación.</li>
 <li><b>Picking escaneado:</b> el almacenero escanea cada bulto contra la guía; si no coincide, no sale. Esto reemplaza 2 de los 4 filtros visuales por uno que no se equivoca de diámetro.</li>
 </ul>
-<p class="out"><b>Resultado:</b> recepción y despacho validados por máquina; el Haiku se actualiza en horas, no en días.</p>
+<p class="out"><b>Resultado:</b> recepción y despacho validados por máquina; el Sisgeco se actualiza en horas, no en días.</p>
 </article>
 <article class="ph" style="--c:var(--grn)">
 <h3>Fase 2 · Integrar</h3>
 <div class="meta"><span>Meses 5–9</span><span>S/ 8,000 – 30,000</span><span>Complejidad alta</span></div>
 <ul>
-<li><b>Decidir:</b> ampliar el Haiku (más licencias de ingreso, importación automática) o migrar a un sistema en la nube que junte facturación SUNAT, inventario y contabilidad.</li>
-<li><b>Criterio de decisión:</b> que la factura de venta descuente stock sola y que la guía de compra lo sume sola. Si el Haiku no puede, se migra.</li>
+<li><b>Decidir:</b> ampliar el Sisgeco (más licencias de ingreso, importación automática) o migrar a un sistema en la nube que junte facturación SUNAT, inventario y contabilidad.</li>
+<li><b>Criterio de decisión:</b> que la factura de venta descuente stock sola y que la guía de compra lo sume sola. Si el Sisgeco no puede, se migra.</li>
 <li><b>Lector móvil:</b> recepción y conteos desde celular o terminal con escáner.</li>
 <li><b>Contabilidad conectada:</b> el Kardex valorizado sale del mismo sistema, sin redigitar.</li>
 <li><b>Alertas de stock mínimo</b> por segmento para compras.</li>
@@ -279,7 +279,7 @@ table{font-size:14px}
 <h2>Cómo se ve el flujo al terminar la Fase 1</h2>
 <p class="lead">El código se lee una vez, por máquina, y se valida contra el documento en cada paso. Las personas siguen revisando, pero ya no son la única barrera.</p>
 <figure class="diag" style="background:#1b1f24;border-color:#2c3238">
-<svg viewBox="0 0 1180 250" role="img" aria-label="Flujo futuro: XML de la compra genera el ingreso, recepción escaneada contra la guía, Haiku actualizado el mismo día, ubicación fija, picking escaneado contra la guía de venta, carga y entrega.">
+<svg viewBox="0 0 1180 250" role="img" aria-label="Flujo futuro: XML de la compra genera el ingreso, recepción escaneada contra la guía, Sisgeco actualizado el mismo día, ubicación fija, picking escaneado contra la guía de venta, carga y entrega.">
 <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#eef0f2"/></marker></defs>
 <g fill="#121518" stroke="#eef0f2" stroke-width="2">
 <rect x="10" y="40" width="190" height="80" rx="8"/>
@@ -297,7 +297,7 @@ table{font-size:14px}
 <g fill="#eef0f2" text-anchor="middle" font-size="16">
 <text x="105" y="74" font-weight="600">XML de compra</text><text x="105" y="98" font-size="14" fill="#a9b0b8">Excel de importación</text>
 <text x="345" y="74" font-weight="600">Recepción escaneada</text><text x="345" y="98" font-size="14" fill="#a9b0b8">código + cantidad por línea</text>
-<text x="585" y="74" font-weight="600">Haiku mismo día</text><text x="585" y="98" font-size="14" fill="#a9b0b8">sin redigitar</text>
+<text x="585" y="74" font-weight="600">Sisgeco mismo día</text><text x="585" y="98" font-size="14" fill="#a9b0b8">sin redigitar</text>
 <text x="825" y="74" font-weight="600">Ubicación fija</text><text x="825" y="98" font-size="14" fill="#a9b0b8">rack · nivel · posición</text>
 <text x="1070" y="74" font-weight="600">Picking escaneado</text><text x="1070" y="98" font-size="14" fill="#a9b0b8">bloquea si no coincide</text>
 </g>
@@ -322,7 +322,7 @@ table{font-size:14px}
 <div>
 <div class="lbl"><div class="lab"><div class="code">EL-0142</div>Electrodo rutílico · caja 25 kg<div><span class="dia" style="background:#1f5eff">Ø 3.2 mm</span></div><div class="bars" aria-hidden="true"></div></div><p>Misma familia, diámetro distinto: color y número cambian, el código también.</p></div>
 <div class="lbl"><div class="lab"><div class="code">EL-0143</div>Electrodo rutílico · caja 25 kg<div><span class="dia" style="background:#d4361b">Ø 4.0 mm</span></div><div class="bars" aria-hidden="true"></div></div><p>Ubicado en otro nivel del rack, no al lado del 3.2.</p></div>
-<div class="lbl" style="border:0"><div class="lab"><div class="code">EL-0142-B</div>Bolsa 5 kg de EL-0142<div><span class="dia" style="background:#1f5eff">Ø 3.2 mm</span></div><div class="bars" aria-hidden="true"></div></div><p>La bolsa fraccionada tiene su propio código y descuenta 5 kg (o 1/5 de caja) en el Haiku.</p></div>
+<div class="lbl" style="border:0"><div class="lab"><div class="code">EL-0142-B</div>Bolsa 5 kg de EL-0142<div><span class="dia" style="background:#1f5eff">Ø 3.2 mm</span></div><div class="bars" aria-hidden="true"></div></div><p>La bolsa fraccionada tiene su propio código y descuenta 5 kg (o 1/5 de caja) en el Sisgeco.</p></div>
 <p class="note">Códigos de ejemplo; se usaría la numeración propia actual por bloques de 500.</p>
 </div>
 </div>
@@ -336,8 +336,8 @@ table{font-size:14px}
 <table class="stack">
 <thead><tr><th>Indicador</th><th>Cómo se mide</th><th>Hoy</th><th>Meta Fase 1</th></tr></thead>
 <tbody>
-<tr><td data-l="Indicador">Exactitud de inventario</td><td data-l="Cómo se mide">% de SKUs contados donde físico = Haiku</td><td data-l="Hoy">Por medir</td><td data-l="Meta Fase 1">≥ 97 %</td></tr>
-<tr><td data-l="Indicador">Desfase de registro</td><td data-l="Cómo se mide">Días entre documento y registro en Haiku</td><td data-l="Hoy">Varios días</td><td data-l="Meta Fase 1">Mismo día</td></tr>
+<tr><td data-l="Indicador">Exactitud de inventario</td><td data-l="Cómo se mide">% de SKUs contados donde físico = Sisgeco</td><td data-l="Hoy">Por medir</td><td data-l="Meta Fase 1">≥ 97 %</td></tr>
+<tr><td data-l="Indicador">Desfase de registro</td><td data-l="Cómo se mide">Días entre documento y registro en Sisgeco</td><td data-l="Hoy">Varios días</td><td data-l="Meta Fase 1">Mismo día</td></tr>
 <tr><td data-l="Indicador">Errores de despacho</td><td data-l="Cómo se mide">Despachos con ítem, diámetro o cantidad equivocada / total</td><td data-l="Hoy">Por medir</td><td data-l="Meta Fase 1">&lt; 0.5 %</td></tr>
 <tr><td data-l="Indicador">Diferencias en recepción</td><td data-l="Cómo se mide">Líneas de guía de compra con diferencia / total</td><td data-l="Hoy">No se registra</td><td data-l="Meta Fase 1">Registrado al 100 %</td></tr>
 <tr><td data-l="Indicador">Cambios por error</td><td data-l="Cómo se mide">Devoluciones o notas de crédito por despacho equivocado al mes</td><td data-l="Hoy">Por medir</td><td data-l="Meta Fase 1">Bajar a la mitad</td></tr>
@@ -352,8 +352,8 @@ table{font-size:14px}
 <div>
 <h2>Antes de empezar, confirmar esto</h2>
 <ul class="chk">
-<li>Formato exacto de importación de Excel del Haiku y si acepta movimientos, no solo maestro de productos.</li>
-<li>Costo de licencias adicionales de ingreso en el Haiku.</li>
+<li>Formato exacto de importación de Excel del Sisgeco y si acepta movimientos, no solo maestro de productos.</li>
+<li>Costo de licencias adicionales de ingreso en el Sisgeco.</li>
 <li>Qué porcentaje de cajas del proveedor ya trae código de barras.</li>
 <li>Si el sistema de facturación SUNAT actual exporta las ventas en Excel o XML.</li>
 <li>Tamaño de la empresa por ingresos (UIT) para saber qué registro de inventario exige SUNAT.</li>
