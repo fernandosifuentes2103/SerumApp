@@ -74,6 +74,7 @@ nav.scroll{display:none}
 .g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 body>.stripe:last-child{display:none}
 .noprint{display:none}
+#sisgeco td.n,#sisgeco th.n{white-space:nowrap}.scroll{overflow:visible}#opciones,#sisgeco{font-size:11.5pt}#opciones .box,#sisgeco .box{padding:10px 14px}#sisgeco td{padding:5px 8px}#opciones .opt{padding:12px}#sisgeco .box h3{font-size:19px}
 #transito .fig{margin-top:6px}#transito .fig svg{max-height:80mm}#transito .box{padding:10px 14px}#transito td{padding:5px 8px}
 .box,.opt,tr,.agenda li{break-inside:avoid}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -104,7 +105,7 @@ body>.stripe:last-child{display:none}
 </header>
 
 <nav class="scroll" aria-label="Secciones">
-<a href="#sabemos">Lo que ya sabemos</a><a href="#transito">Dos stocks</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#web">Web hoy</a><a href="#canales">Canales</a><a href="#ideal">Todo conectado</a><a href="#upgrade">Upgrade online</a><a href="#preguntas">Respuestas</a>
+<a href="#sabemos">Lo que ya sabemos</a><a href="#transito">Dos stocks</a><a href="#agenda">Agenda del jueves</a><a href="#equipo">Equipo y funciones</a><a href="#validar">Validar cuellos</a><a href="#fotos">Fotos</a><a href="#skus">Elegir SKUs</a><a href="#shadow">Piloto shadow</a><a href="#opciones">Opciones de sistema</a><a href="#sisgeco">Sisgeco por dentro</a><a href="#web">Web hoy</a><a href="#canales">Canales</a><a href="#ideal">Todo conectado</a><a href="#upgrade">Upgrade online</a><a href="#preguntas">Respuestas</a>
 </nav>
 
 <section class="band" id="sabemos">
@@ -316,7 +317,7 @@ body>.stripe:last-child{display:none}
 <p>Cuatro caminos. Los costos se completan con lo que averigüemos de Sisgeco y de proveedores; ninguno se compra antes de terminar el piloto.</p>
 <div class="g2" style="margin-top:14px">
 <article class="opt" style="--c:var(--mut)"><h3>A · Sisgeco actual + orden</h3><dl><dt>Costo</dt><dd>Bajo: proceso y etiquetas</dd><dt>Resuelve</dt><dd>Ubicaciones, recepción por línea, conteo semanal</dd><dt>No resuelve</dt><dd>Doble digitación ni atraso</dd></dl></article>
-<article class="opt" style="--c:var(--blu)"><h3>B · Licencia adicional de Sisgeco</h3><dl><dt>Costo</dt><dd>S/ 3,000 <span class="tag tc">confirmar qué incluye</span></dd><dt>Resuelve</dt><dd>Que más de una PC pueda registrar: menos cola</dd><dt>No resuelve</dt><dd>Digitación manual; sistema desactualizado y sin conexión contable</dd></dl></article>
+<article class="opt" style="--c:var(--blu)"><h3>B · Sisgeco actualizado y multiusuario</h3><dl><dt>Costo</dt><dd>S/ 7,670 + S/ 1,652/año (10 usuarios) <span class="tag tc">vs. S/ 3,000 citado</span></dd><dt>Resuelve</dt><dd>Varias PC; si se deja Nubefact por un proveedor compatible, factura y descuenta stock solo</dd><dt>No resuelve</dt><dd>Escritorio: sin celular ni escaneo</dd></dl></article>
 <article class="opt" style="--c:var(--grn)"><h3>C · Sistema en la nube que junte todo</h3><dl><dt>Costo</dt><dd>Suscripción mensual <span class="tag tc">por cotizar</span> + migración</dd><dt>Resuelve</dt><dd>Factura que descuenta stock sola; Kardex y contabilidad del mismo sistema</dd><dt>Riesgo</dt><dd>Migrar datos y entrenar al equipo; ver si conviene mantener Nubefact</dd></dl></article>
 <article class="opt rec" style="--c:var(--yel)"><h3>D · Software propio de inventario</h3><dl><dt>Costo</dt><dd>Bajo en dinero; alto en tiempo de quien lo mantiene</dd><dt>Resuelve</dt><dd>Lee los XML de compra (ya llegan por correo) y de venta (Nubefact); escaneo, ubicaciones, Kardex exportable</dd><dt>Límite</dt><dd>No emite comprobantes: la factura sigue en Nubefact</dd></dl></article>
 </div>
@@ -328,7 +329,40 @@ body>.stripe:last-child{display:none}
 <p>La RS 234-2006/SUNAT regula el registro de inventario permanente (en unidades o valorizado) según el nivel de ingresos; si corresponde llevarlo electrónico, el PLE tiene su formato (13.1 para el valorizado). Normas posteriores piden identificar las existencias con códigos estándar como el GTIN, el código de barras del fabricante.</p>
 <p style="margin:0">Rocío ya lleva Kardex valorizado y en unidades: cualquier opción tiene que entregarle lo que hoy usa, y el formato vigente lo confirma ella.</p></div>
 </div>
-<p class="note" style="margin-top:12px"><b>Recomendación preliminar:</b> A ya (no hay orden establecido en el almacén: es lo primero), D en el piloto, y decidir en enero. Con Sisgeco desactualizado y sin conexión contable, pagar S/ 3,000 por otra licencia resuelve poco: conviene comparar antes con C.</p>
+<p class="note" style="margin-top:12px"><b>Recomendación preliminar:</b> A ya (no hay orden establecido en el almacén: es lo primero), D en el piloto, y decidir en enero. Sisgeco solo deja de duplicar trabajo si emite los comprobantes, y eso exige cambiar Nubefact por Close 2 U o The Factory HKA: comparar ese costo con C antes de pagar cualquier licencia.</p>
+</div>
+</section>
+
+<section class="band pb" id="sisgeco">
+<div class="in">
+<h2>Sisgeco por dentro: lo que encontramos</h2>
+<p>Datos de la web oficial de Sisgeco y de un distribuidor autorizado (siscont.info), revisados en diciembre de 2026. Los precios se confirman con ellos antes de decidir.</p>
+<div class="g2" style="margin-top:14px">
+<div class="scroll"><table><tbody>
+<tr><td>Quién</td><td>Empresa peruana, en el mercado desde 2005</td></tr>
+<tr><td>Tipo</td><td>Programa de escritorio para Windows. Base de datos Access, Firebird o SQL Server</td></tr>
+<tr><td>Inventario</td><td>Hasta 10 almacenes, costo promedio ponderado, código de barras, Kardex</td></tr>
+<tr><td>Reportes</td><td>Todo se exporta a Excel y PDF</td></tr>
+<tr><td>Comprobantes</td><td><b>Solo con Close 2 U o The Factory HKA</b>, que se contratan aparte. Nubefact no aparece</td></tr>
+<tr><td>Contabilidad</td><td>Pasa ventas y compras a Siscont sin volver a digitar</td></tr>
+<tr><td>Celular</td><td>Apps solo a pedido, como complemento</td></tr>
+<tr><td>No dice</td><td>Si importa Excel o los XML de proveedores <span class="tag tc">preguntar</span></td></tr>
+</tbody></table>
+<div style="margin-top:12px" class="box b"><h3>Preguntar a Rocío</h3><p style="margin:0">¿Lleva la contabilidad en Siscont? Si es así, Sisgeco ya tiene el puente para que ventas y compras pasen solas.</p></div>
+</div>
+<div>
+<div class="scroll"><table><thead><tr><th>Licencia (lista, con IGV)</th><th class="n">Compra</th><th class="n">Renovación anual</th></tr></thead><tbody>
+<tr><td>Monousuario · Access</td><td class="n">S/ 1,416</td><td class="n">S/ 820</td></tr>
+<tr><td>Hasta 10 usuarios · Access</td><td class="n">S/ 7,670</td><td class="n">S/ 1,652</td></tr>
+<tr><td>10 usuarios · SQL Server</td><td class="n">S/ 9,440</td><td class="n">consultar</td></tr>
+<tr><td>15 usuarios · SQL Server</td><td class="n">S/ 12,980</td><td class="n">consultar</td></tr>
+<tr><td>25 usuarios · SQL Server</td><td class="n">S/ 18,290</td><td class="n">consultar</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:6px">Con SQL Server, el servidor lo pone la empresa. El proveedor de comprobantes electrónicos se paga aparte.</p>
+<div style="margin-top:10px" class="box r"><h3>Por eso se digita dos veces</h3><p style="margin:0">Daniel factura en Nubefact y Sisgeco no puede emitir con Nubefact. Por eso Edgar vuelve a escribir cada salida en el Kardex.</p></div>
+<div style="margin-top:10px" class="box y"><h3>Los S/ 3,000 no calzan</h3><p style="margin:0">No coinciden con ninguna licencia de la lista. ¿Es una actualización de versión, una PC más o un precio antiguo? Pedir la cotización por escrito.</p></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -478,7 +512,7 @@ body>.stripe:last-child{display:none}
 <div>
 <h3>Queda por confirmar el jueves</h3>
 <ul class="chk">
-<li>Los S/ 3,000: ¿precio de una licencia más o del sistema? ¿Incluye mantenimiento o actualización?</li>
+<li>Los S/ 3,000 no coinciden con la lista de Sisgeco (S/ 1,416 monousuario, S/ 7,670 hasta 10 usuarios): ¿qué incluyen? Pedir cotización escrita.</li>
 <li>Nombre y contacto del proveedor de Sisgeco (con Rocío)</li>
 <li>Con Daniel: ¿Nubefact permite bajar en lote los XML o un Excel de ventas, o solo uno por uno?</li>
 <li>Con Rocío: ¿de dónde saca hoy el Kardex: de Sisgeco o de otra hoja?</li>
