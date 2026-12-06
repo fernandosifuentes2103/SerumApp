@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Almacén piloto</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta diaria del almacenero en el celular
+   IDEA tablero de almacén con rótulos de rack: franja de seguridad, etiquetas grandes por diámetro
+   PICTURE la lista de stock y la caja de escaneo, abiertas al cargar
+   COLOUR blanco / noche #121518, tinta, amarillo seguridad, azul acción, rojo error, verde ok
+   TYPE Barlow Condensed para rótulos y cifras + Barlow
+   LAYOUT barra de escaneo arriba, pestañas en una fila deslizable, contenido en una columna; en PC dos columnas */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121518);--ink:light-dark(#15181b,#eef0f2);--mut:light-dark(#4f565e,#a9b0b8);
+--line:light-dark(#d9dce0,#2c3238);--pan:light-dark(#f3f4f6,#1b1f24);
+--yel:#ffcc00;--yelT:light-dark(#fff4c2,#2e2a12);--blu:light-dark(#1f5eff,#6f9bff);--bluT:light-dark(#e6edff,#18223d);
+--red:light-dark(#c9301a,#ff6b4f);--redT:light-dark(#fde9e4,#3a1d17);--grn:light-dark(#0b7a45,#43c486);--grnT:light-dark(#e2f5ea,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h1{font-size:30px}h2{font-size:26px;margin:4px 0 10px}h3{font-size:20px}
+.stripe{height:8px;background:repeating-linear-gradient(-45deg,var(--yel) 0 12px,#15181b 12px 24px)}
+header{padding:12px 16px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.st{font-size:14px;color:var(--mut)}
+.scan{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 16px;border-bottom:1px solid var(--line);display:flex;gap:8px}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:96px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--blu);outline-offset:1px}
+#q{font:600 20px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+button.p{background:var(--ink);color:var(--bg)}
+button.b{background:var(--blu);border-color:var(--blu);color:#fff}
+button.y{background:var(--yel);border-color:var(--yel);color:#15181b}
+button.r{border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.4;cursor:default}
+nav{display:flex;gap:2px;overflow-x:auto;padding:6px 12px;border-bottom:1px solid var(--line)}
+nav button{border:0;flex:none;background:none;color:var(--mut);border-radius:6px}
+nav button[aria-current=true]{background:var(--yel);color:#15181b}
+nav .n{display:inline-block;min-width:20px;padding:0 5px;margin-left:4px;border-radius:10px;background:var(--red);color:#fff;font-size:13px}
+main{padding:14px 16px 60px;max-width:1100px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>input,.row>select{flex:1 1 140px}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;cursor:pointer;margin-bottom:8px}
+.card:hover{border-color:var(--ink)}
+.chip{width:12px;align-self:stretch;border-radius:4px;background:var(--line)}
+.big{font:700 24px/1 "Barlow Condensed",sans-serif}
+.code{font:600 14px ui-monospace,monospace;color:var(--mut)}
+.qty{font:700 28px/1 "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.qty small{display:block;font:500 13px Barlow;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 7px;border-radius:4px;white-space:nowrap}
+.low{background:var(--redT);color:var(--red)}.ub{background:var(--bluT);color:var(--blu)}.grp{background:var(--yelT);color:light-dark(#6b5000,#ffd84a)}
+.panel{border:1.5px solid var(--ink);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--pan)}
+.msg{padding:10px 12px;border-radius:8px;margin:8px 0;font-weight:600}
+.msg.ok{background:var(--grnT);color:var(--grn)}.msg.err{background:var(--redT);color:var(--red)}.msg.inf{background:var(--bluT);color:var(--blu)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font:700 16px "Barlow Condensed",sans-serif;border-bottom:2px solid var(--ink);padding:6px}
+td{border-bottom:1px solid var(--line);padding:6px;vertical-align:middle}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td input{min-height:38px;padding:6px 8px}
+.scroll{overflow-x:auto}
+.done td{background:var(--grnT)}.over td{background:var(--redT)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:3px}
+.note{font-size:14px;color:var(--mut)}
+dialog{border:0;border-radius:12px;padding:18px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.lab{display:inline-block;border:1.5px solid var(--ink);border-radius:6px;padding:6px 10px;background:#fff;color:#15181b;min-width:180px}
+.empty{padding:24px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:10px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:1fr 1fr;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 4px}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}}
+@media(prefers-reduced-motion:no-preference){.flash{animation:fl .6s}@keyframes fl{from{background:var(--yel)}}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header><h1>Almacén piloto</h1><span class="st" id="status">Conectando con los datos…</span></header>
+
+<div class="scan">
+<input id="q" placeholder="Escanear o escribir código" autocomplete="off" autocapitalize="characters" aria-label="Código">
+<button class="y" type="button" id="photoBtn">Foto QR</button>
+<input type="file" id="photo" accept="image/*" capture="environment" hidden>
+</div>
+
+<nav id="nav">
+<button data-t="stock" aria-current="true">Stock</button>
+<button data-t="recibir">Recibir</button>
+<button data-t="despachar">Despachar</button>
+<button data-t="stickers">Stickers<span class="n" id="nStk" hidden></span></button>
+<button data-t="productos">Productos</button>
+<button data-t="historial">Historial</button>
+</nav>
+
+<main>
+<div id="scanMsg"></div>
+<div id="detail"></div>
+
+<section class="tab on" id="t-stock">
+<div class="row" style="margin-bottom:10px"><input id="fStock" placeholder="Filtrar por código, diámetro, descripción o ubicación"><select id="fGrp" style="flex:0 1 150px"><option value="">Todos los grupos</option><option>A</option><option>B</option><option>C</option></select></div>
+<div id="stockList"></div>
+</section>
+
+<section class="tab" id="t-recibir">
+<h2>Recibir mercadería</h2>
+<div class="seg" id="srcR"><button data-s="xml" aria-pressed="true">XML factura</button><button data-s="pegar" aria-pressed="false">Pegar líneas</button><button data-s="elegir" aria-pressed="false">Elegir producto</button></div>
+<div id="srcBox"></div>
+<div id="recLines"></div>
+</section>
+
+<section class="tab" id="t-despachar">
+<h2>Despachar con verificación</h2>
+<p class="note">Carga la orden, luego escanea cada bulto en la barra de arriba. Si escaneas algo que no está en la orden, se marca en rojo.</p>
+<div id="despSrc"></div>
+<div id="despLines"></div>
+</section>
+
+<section class="tab" id="t-stickers">
+<h2>Cola de stickers</h2>
+<p class="note">Descarga el Excel, impórtalo en Luck Jingle (Template → Excel) y luego marca como impresos.</p>
+<div class="row" style="margin:10px 0"><button class="b" id="dlX" disabled>Descargar Excel</button><button id="markP" disabled>Marcar todos impresos</button></div>
+<div id="stkList"></div>
+<div class="panel" style="margin-top:16px"><h3>Rótulo de ubicación</h3><p class="note">Imprime un sticker para el rack. Al escanearlo puedes mover un producto a esa ubicación.</p><div class="row"><input id="ubNew" placeholder="Ej. A-2-03 o Especiales"><button id="ubAdd">Agregar a la cola</button></div></div>
+</section>
+
+<section class="tab" id="t-productos">
+<h2>Productos del piloto</h2>
+<div class="row" style="margin-bottom:10px"><button class="p" id="newP">Nuevo producto</button></div>
+<div id="pForm"></div>
+<div class="scroll"><table class="stack" id="pTable"></table></div>
+</section>
+
+<section class="tab" id="t-historial">
+<h2>Últimos movimientos</h2>
+<div class="scroll"><table class="stack" id="hTable"></table></div>
+</section>
+<p class="note" style="margin-top:30px">Piloto con pocos ítems. Los datos se guardan en esta página y los ve quien tenga acceso. No reemplaza al Haiku: sirve para probar el flujo antes de escalar.</p>
+</main>
+
+<dialog id="dlg"><h3 id="dT"></h3><p id="dB"></p><div id="dF"></div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="dNo">Cancelar</button><button class="p" id="dOk">Aceptar</button></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const today=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const fdt=t=>{const d=new Date(t);return d.toLocaleDateString('es-PE',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})};
+const COLORS={azul:'#1f5eff',rojo:'#d4361b',verde:'#0f8a4f',amarillo:'#ffcc00',rosa:'#e84a9a',naranja:'#f08a24',blanco:'#d9dce0'};
+const S={P:{},stk:[],movs:[],db:null,tab:'stock',rec:[],desp:[],src:'xml',sel:null,canWrite:true};
+const safeId=c=>String(c).trim().toUpperCase().replace(/[^A-Z0-9_\-.]/g,'-');
+
+/* ---------- dialog ---------- */
+function ask(title,body,fields){return new Promise(res=>{const d=$('#dlg');$('#dT').textContent=title;$('#dB').textContent=body||'';$('#dF').innerHTML=(fields||[]).map((f,i)=>`<label for="df${i}">${esc(f.l)}</label>${f.opts?`<select id="df${i}">${f.opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input id="df${i}" ${f.type?`type="${f.type}"`:''} value="${esc(f.v??'')}" ${f.list?'list="ubList"':''}>`}`).join('<div style="height:8px"></div>');
+const close=v=>{d.close();$('#dOk').onclick=$('#dNo').onclick=null;res(v)};
+$('#dOk').onclick=()=>close((fields||[]).map((f,i)=>$('#df'+i).value));$('#dNo').onclick=()=>close(null);d.showModal();const f0=$('#df0');if(f0)f0.focus()})}
+function flash(el,cls,text){el.innerHTML=`<div class="msg ${cls} flash">${esc(text)}</div>`}
+
+/* ---------- lookup ---------- */
+function find(raw){const c=String(raw||'').trim().toUpperCase();if(!c)return null;
+if(S.P[c])return S.P[c];
+return Object.values(S.P).find(p=>[p.codFab,p.codBarras].some(x=>x&&String(x).trim().toUpperCase()===c))||null}
+
+/* ---------- render: stock ---------- */
+function chip(p){return `<span class="chip" style="background:${COLORS[p.color]||'var(--line)'}"></span>`}
+function renderStock(){const f=$('#fStock').value.trim().toLowerCase(),g=$('#fGrp').value;
+const ps=Object.values(S.P).filter(p=>(!g||p.grupo===g)&&(!f||[p.codigo,p.t1,p.t2,p.ubic,p.codFab].join(' ').toLowerCase().includes(f))).sort((a,b)=>a.codigo.localeCompare(b.codigo));
+$('#stockList').innerHTML=ps.length?ps.map(p=>`<div class="card" data-c="${esc(p.codigo)}" role="button" tabindex="0">${chip(p)}<div><div class="big">${esc(p.t1||p.codigo)}</div><div>${esc(p.t2)}</div><div class="row" style="gap:6px;margin-top:4px"><span class="code">${esc(p.codigo)}</span>${p.ubic?`<span class="tag ub">${esc(p.ubic)}</span>`:''}${p.grupo?`<span class="tag grp">${esc(p.grupo)}</span>`:''}${num(p.min)&&num(p.stock)<=num(p.min)?'<span class="tag low">Bajo mínimo</span>':''}</div></div><div class="qty">${esc(num(p.stock))}<small>${esc(p.unidad||'und')}</small></div></div>`).join(''):`<div class="empty">${Object.keys(S.P).length?'Nada coincide con el filtro.':'Aún no hay productos. Agrégalos en la pestaña Productos.'}</div>`}
+
+/* ---------- detail of one product ---------- */
+function showDetail(p){S.sel=p?p.codigo:null;if(!p){$('#detail').innerHTML='';return}
+const hijo=p.hijo&&S.P[p.hijo];
+$('#detail').innerHTML=`<div class="panel"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="code">${esc(p.codigo)}${p.codFab?' · fábrica '+esc(p.codFab):''}</div><div class="big" style="font-size:34px">${esc(p.t1||p.codigo)}</div><div>${esc(p.t2)}</div></div><div class="qty" style="font-size:40px">${esc(num(p.stock))}<small>${esc(p.unidad||'und')} en stock</small></div></div>
+<div class="row" style="margin:8px 0">${p.ubic?`<span class="tag ub">Ubicación ${esc(p.ubic)}</span>`:'<span class="tag low">Sin ubicación</span>'}${p.color?`<span class="tag" style="background:${COLORS[p.color]||'#ccc'};color:#fff">Rollo ${esc(p.color)}</span>`:''}</div>
+<div class="row"><button class="p" data-a="salida">Salida</button><button data-a="entrada">Entrada</button><button data-a="contar">Contar</button><button data-a="mover">Mover</button><button data-a="reimp">Reimprimir sticker</button>${hijo?`<button class="y" data-a="abrir">Abrir 1 → ${esc(p.factor||5)} ${esc(hijo.unidad||'und')}</button>`:''}<button data-a="cerrar" aria-label="Cerrar">✕</button></div></div>`}
+
+/* ---------- writes ---------- */
+async function addMov(tipo,codigo,cant,nota,ref){if(!S.db)return;await S.db.collection('movs').add({t:Date.now(),tipo,codigo,cant,nota:nota||'',ref:ref||''})}
+async function changeStock(codigo,delta,tipo,nota,ref){const p=S.P[codigo];if(!p||!S.db)return;const n=Math.round((num(p.stock)+delta)*1000)/1000;p.stock=n;await S.db.doc('productos/'+codigo).update({stock:n});await addMov(tipo,codigo,delta,nota,ref)}
+async function queueSticker(codigo,copias,motivo,t1,t2){if(!S.db||copias<=0)return;const p=S.P[codigo]||{};await S.db.collection('stickers').add({t:Date.now(),codigo,copias,motivo,estado:'pendiente',t1:t1??p.t1??codigo,t2:t2??p.t2??''})}
+function guard(){if(!S.db){flash($('#scanMsg'),'err','Sin conexión a los datos: no se puede guardar.');return false}return true}
+
+async function act(a){const p=S.P[S.sel];if(!p)return;if(a==='cerrar')return showDetail(null);if(!guard())return;
+try{
+if(a==='salida'||a==='entrada'){const r=await ask(a==='salida'?'Salida':'Entrada',p.t1+' · '+p.t2,[{l:'Cantidad ('+(p.unidad||'und')+')',type:'number',v:1},{l:'Referencia (guía, factura, nota)'}]);if(!r)return;const q=num(r[0]);if(q<=0)return;
+if(a==='salida'&&q>num(p.stock)){flash($('#scanMsg'),'err','No hay stock suficiente según el registro. Cuenta el físico con "Contar".');return}
+await changeStock(p.codigo,a==='salida'?-q:q,a,'',r[1])}
+if(a==='contar'){const r=await ask('Conteo físico','Registro actual: '+num(p.stock)+' '+(p.unidad||'und'),[{l:'Cantidad contada',type:'number',v:num(p.stock)}]);if(!r)return;const d=num(r[0])-num(p.stock);if(d===0){await addMov('conteo',p.codigo,0,'Conteo correcto');flash($('#scanMsg'),'ok','Conteo coincide.');}else{await changeStock(p.codigo,d,'ajuste','Conteo: diferencia '+d);flash($('#scanMsg'),'inf','Ajuste registrado: '+(d>0?'+':'')+d)}}
+if(a==='mover'){const r=await ask('Mover ubicación','Escribe o escanea el rótulo del rack',[{l:'Nueva ubicación',v:p.ubic||'',list:true}]);if(!r)return;const u=String(r[0]).trim().replace(/^UB-/i,'');await S.db.doc('productos/'+p.codigo).update({ubic:u});await addMov('mover',p.codigo,0,(p.ubic||'—')+' → '+u)}
+if(a==='reimp'){const r=await ask('Reimprimir sticker','Antes de reimprimir, confirma leyendo el código de fábrica en la caja.',[{l:'Copias',type:'number',v:1},{l:'Motivo',opts:['Se cayó','Se borró','Salió mal','Otro']}]);if(!r)return;await queueSticker(p.codigo,Math.max(1,Math.round(num(r[0]))),r[1]);await addMov('reimpresion',p.codigo,0,r[1]);flash($('#scanMsg'),'ok','Agregado a la cola de stickers.')}
+if(a==='abrir'){const h=S.P[p.hijo],f=num(p.factor)||5;if(num(p.stock)<1){flash($('#scanMsg'),'err','No hay cajas en stock para abrir.');return}
+await changeStock(p.codigo,-1,'fracciona','Abre 1 → '+f+' '+h.codigo);await changeStock(h.codigo,f,'fracciona','Desde '+p.codigo);await queueSticker(h.codigo,f,'Caja abierta');flash($('#scanMsg'),'ok',`Caja abierta: +${f} ${h.unidad||'und'} de ${h.codigo}. ${f} stickers en cola.`)}
+}catch(e){flash($('#scanMsg'),'err','No se pudo guardar: '+(e&&e.message||e))}}
+
+/* ---------- scan ---------- */
+function onScan(raw){const c=String(raw||'').trim();if(!c)return;$('#q').value='';
+if(/^UB-/i.test(c)){if(S.sel){const p=S.P[S.sel];const u=c.replace(/^UB-/i,'');if(guard()){S.db.doc('productos/'+p.codigo).update({ubic:u}).then(()=>addMov('mover',p.codigo,0,(p.ubic||'—')+' → '+u));flash($('#scanMsg'),'ok',p.codigo+' movido a '+u)}}else flash($('#scanMsg'),'inf','Rótulo '+c.slice(3)+': primero escanea el producto y luego el rótulo para moverlo.');return}
+const p=find(c);
+if(S.tab==='despachar'&&S.desp.length){return despScan(c,p)}
+if(!p){flash($('#scanMsg'),'err','"'+c+'" no está en Productos. Revisa el código de fábrica en la caja.');showDetail(null);return}
+$('#scanMsg').innerHTML='';showDetail(p);window.scrollTo({top:0,behavior:'smooth'})}
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onScan(e.target.value)}});
+$('#photoBtn').onclick=()=>$('#photo').click();
+$('#photo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(typeof jsQR!=='function'){flash($('#scanMsg'),'err','El lector de fotos no cargó. Escribe el código.');return}
+flash($('#scanMsg'),'inf','Leyendo foto…');try{const bmp=await createImageBitmap(f);let found=null;for(const m of [1200,800,1800]){const sc=Math.min(1,m/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);const cx=cv.getContext('2d');cx.drawImage(bmp,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});if(r&&r.data){found=r.data;break}}
+if(found)onScan(found);else flash($('#scanMsg'),'err','No se encontró un QR. Acércate más, con buena luz, un solo QR en la foto.')}catch(err){flash($('#scanMsg'),'err','No se pudo leer la foto.')}};
+$('#detail').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a)});
+$('#stockList').addEventListener('click',e=>{const c=e.target.closest('.card');if(c){showDetail(S.P[c.dataset.c]);window.scrollTo({top:0,behavior:'smooth'})}});
+$('#stockList').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.card');if(c)showDetail(S.P[c.dataset.c])}});
+$('#fStock').oninput=renderStock;$('#fGrp').onchange=renderStock;
+
+/* ---------- tabs ---------- */
+$('#nav').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;S.tab=b.dataset.t;document.querySelectorAll('#nav button').forEach(x=>x.setAttribute('aria-current',x===b));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+S.tab));$('#scanMsg').innerHTML='';if(S.tab==='despachar')renderDesp()};
+
+/* ---------- order sources (shared) ---------- */
+function parsePaste(txt){return txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const parts=l.split(/[\t;,]+|\s{2,}|\s+(?=\d+(?:[.,]\d+)?\s*$)/).map(s=>s.trim()).filter(Boolean);const q=parts.length>1?num(parts[parts.length-1]):1;return{raw:parts[0],cant:q||1}})}
+function parseXML(txt){const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('El archivo no es un XML válido');
+const lines=[...doc.getElementsByTagNameNS('*','InvoiceLine'),...doc.getElementsByTagNameNS('*','DespatchLine')];
+const kid=(el,name)=>{const r=el.getElementsByTagNameNS('*',name);return r.length?r[0]:null};
+return lines.map(L=>{const item=kid(L,'Item');const q=kid(L,'InvoicedQuantity')||kid(L,'DeliveredQuantity');const sid=item&&kid(item,'SellersItemIdentification');const gid=item&&kid(item,'StandardItemIdentification');
+return{raw:(sid&&kid(sid,'ID')?.textContent||'').trim(),alt:(gid&&kid(gid,'ID')?.textContent||'').trim(),desc:(item&&kid(item,'Description')?.textContent||'').trim(),cant:num(q?.textContent)}})}
+function resolve(lines){return lines.map(l=>{const p=find(l.raw)||find(l.alt);return{...l,codigo:p?p.codigo:'',porU:p?num(p.porUnidad):0}})}
+function prodOptions(sel){return '<option value="">— elegir —</option>'+Object.values(S.P).sort((a,b)=>a.codigo.localeCompare(b.codigo)).map(p=>`<option value="${esc(p.codigo)}" ${p.codigo===sel?'selected':''}>${esc(p.codigo+' · '+(p.t1||''))}</option>`).join('')}
+
+/* ---------- recibir ---------- */
+function renderSrc(){const s=S.src;document.querySelectorAll('#srcR button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+$('#srcBox').innerHTML=s==='xml'?`<div class="panel"><label for="xmlF">Archivo XML de la factura o guía del proveedor</label><input type="file" id="xmlF" accept=".xml,text/xml"><p class="note">Se leen el código del proveedor, la cantidad y la descripción de cada línea.</p></div>`
+:s==='pegar'?`<div class="panel"><label for="pasteR">Una línea por producto: código y cantidad (sirve copiar de Excel)</label><textarea id="pasteR" placeholder="PA325  10&#10;INOX308  2"></textarea><div class="row" style="margin-top:8px"><button class="p" id="pasteGo">Cargar líneas</button></div></div>`
+:`<div class="panel"><div class="row"><select id="pickP">${prodOptions()}</select><input id="pickQ" type="number" value="1" style="flex:0 1 100px" aria-label="Cantidad"><button class="p" id="pickGo">Agregar</button></div></div>`}
+$('#srcR').onclick=e=>{const b=e.target.closest('button');if(b){S.src=b.dataset.s;renderSrc()}};
+$('#srcBox').addEventListener('change',async e=>{if(e.target.id==='xmlF'){const f=e.target.files[0];if(!f)return;try{S.rec=resolve(parseXML(await f.text()));if(!S.rec.length)throw new Error('No se encontraron líneas en el XML');renderRec()}catch(err){flash($('#recLines'),'err',err.message)}}});
+$('#srcBox').addEventListener('click',e=>{if(e.target.id==='pasteGo'){S.rec=S.rec.concat(resolve(parsePaste($('#pasteR').value)));$('#pasteR').value='';renderRec()}
+if(e.target.id==='pickGo'){const c=$('#pickP').value;if(!c)return;S.rec.push(...resolve([{raw:c,cant:num($('#pickQ').value)||1}]));renderRec()}});
+function renderRec(){if(!S.rec.length){$('#recLines').innerHTML='';return}
+const miss=S.rec.filter(l=>!l.codigo).length;
+$('#recLines').innerHTML=`${miss?`<div class="msg err">${miss} línea(s) sin producto: elige a cuál corresponde. Se guardará el código del proveedor para la próxima vez.</div>`:''}
+<div class="scroll"><table class="stack"><thead><tr><th>Proveedor / leído</th><th>Producto</th><th>Cant.</th><th>Stickers</th><th></th></tr></thead><tbody>${S.rec.map((l,i)=>`<tr${l.codigo?'':' class="over"'}><td data-l="Leído">${esc(l.raw||l.alt||'—')}<div class="note">${esc(l.desc||'')}</div></td><td data-l="Producto"><select data-i="${i}" data-f="codigo">${prodOptions(l.codigo)}</select></td><td data-l="Cantidad"><input type="number" data-i="${i}" data-f="cant" value="${esc(l.cant)}" style="width:80px"></td><td data-l="Stickers"><input type="number" data-i="${i}" data-f="stk" value="${esc(l.stk??Math.round(l.cant*l.porU))}" style="width:70px"></td><td><button class="r" data-del="${i}" aria-label="Quitar línea">✕</button></td></tr>`).join('')}</tbody></table></div>
+<div class="grid2" style="margin-top:10px"><div><label for="recRef">Referencia (guía o factura)</label><input id="recRef"></div><div><label for="recNota">Diferencias o notas</label><input id="recNota" placeholder="Ej. llegó 1 caja menos de PA325"></div></div>
+<div class="row" style="margin-top:12px"><button class="p" id="recOk" ${miss?'disabled':''}>Confirmar recepción</button><button id="recClr">Limpiar</button></div>
+<p class="note">Registra lo que llegó de verdad, no lo facturado. Los stickers quedan en la cola.</p>`}
+$('#recLines').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;const l=S.rec[i],f=e.target.dataset.f;
+if(f==='codigo'){l.codigo=e.target.value;l.porU=l.codigo?num(S.P[l.codigo].porUnidad):0;l.stk=undefined;renderRec()}else{l[f]=num(e.target.value);if(f==='cant'&&l.stk===undefined)renderRec()}});
+$('#recLines').addEventListener('click',async e=>{if(e.target.dataset.del!=null){S.rec.splice(+e.target.dataset.del,1);renderRec()}
+if(e.target.id==='recClr'){S.rec=[];renderRec()}
+if(e.target.id==='recOk'){if(!guard())return;e.target.disabled=true;const ref=$('#recRef').value,nota=$('#recNota').value;
+try{for(const l of S.rec){const p=S.P[l.codigo];if(l.raw&&p&&l.raw.toUpperCase()!==p.codigo&&!p.codFab){await S.db.doc('productos/'+p.codigo).update({codFab:l.raw});p.codFab=l.raw}
+await changeStock(l.codigo,l.cant,'entrada',nota,ref);const n=l.stk??Math.round(l.cant*l.porU);if(n>0)await queueSticker(l.codigo,n,'Recepción '+(ref||''))}
+const tot=S.rec.length;S.rec=[];renderRec();flash($('#recLines'),'ok',`Recepción guardada: ${tot} línea(s). Revisa la cola de stickers.`)}catch(err){e.target.disabled=false;flash($('#scanMsg'),'err','Error al guardar: '+(err.message||err))}}});
+
+/* ---------- despachar ---------- */
+function renderDesp(){if(!S.desp.length){$('#despSrc').innerHTML=`<div class="panel"><label for="pasteD">Líneas de la orden o guía de venta: código y cantidad</label><textarea id="pasteD" placeholder="PA325  2&#10;PA325-B  3"></textarea><div class="row" style="margin-top:8px"><button class="p" id="despGo">Cargar orden</button><input id="despRef" placeholder="N.º de guía u orden" style="flex:1 1 160px"></div></div>`;$('#despLines').innerHTML='';return}
+$('#despSrc').innerHTML='';const all=S.desp.every(l=>l.scan===l.cant),anyOver=S.desp.some(l=>l.scan>l.cant);
+$('#despLines').innerHTML=`<div class="msg ${all?'ok':'inf'}">${all?'Todo verificado. Puedes confirmar el despacho.':'Escanea cada bulto en la barra de arriba.'} ${esc(S.despRef||'')}</div>
+<div class="scroll"><table><thead><tr><th>Producto</th><th class="n">Pedido</th><th class="n">Escaneado</th></tr></thead><tbody>${S.desp.map(l=>{const p=S.P[l.codigo];return`<tr class="${l.scan===l.cant?'done':l.scan>l.cant?'over':''}"><td><b>${esc(p?p.t1:l.codigo)}</b> <span class="code">${esc(l.codigo)}</span><div class="note">${esc(p?p.t2:'No está en Productos')}${p&&p.ubic?' · '+esc(p.ubic):''}</div></td><td class="n big">${esc(l.cant)}</td><td class="n big">${esc(l.scan)}</td></tr>`}).join('')}</tbody></table></div>
+<div class="row" style="margin-top:12px"><button class="p" id="despOk" ${all&&!anyOver?'':'disabled'}>Confirmar despacho</button><button id="despForce">Confirmar con diferencias…</button><button id="despClr">Cancelar orden</button></div>`}
+function despScan(c,p){const l=p&&S.desp.find(x=>x.codigo===p.codigo);
+if(!l){flash($('#scanMsg'),'err',`ALTO: ${p?p.t1+' ('+p.codigo+')':c} NO está en esta orden.`);return}
+l.scan++;flash($('#scanMsg'),l.scan>l.cant?'err':'ok',l.scan>l.cant?`Sobra: ya van ${l.scan} de ${l.cant} de ${p.codigo}.`:`OK ${p.t1} · ${l.scan} de ${l.cant}`);renderDesp()}
+$('#despSrc').addEventListener('click',e=>{if(e.target.id==='despGo'){const ls=parsePaste($('#pasteD').value);const bad=[];S.desp=[];for(const l of ls){const p=find(l.raw);if(!p){bad.push(l.raw);continue}const ex=S.desp.find(x=>x.codigo===p.codigo);if(ex)ex.cant+=l.cant;else S.desp.push({codigo:p.codigo,cant:l.cant,scan:0})}S.despRef=$('#despRef').value;renderDesp();if(bad.length)flash($('#scanMsg'),'err','Códigos no encontrados: '+bad.join(', '));$('#q').focus()}});
+$('#despLines').addEventListener('click',async e=>{const id=e.target.id;if(id==='despClr'){S.desp=[];renderDesp();return}
+if(id==='despOk'||id==='despForce'){let nota='';if(id==='despForce'){const r=await ask('Confirmar con diferencias','Se descuenta lo escaneado, no lo pedido. Explica la diferencia.',[{l:'Motivo'}]);if(!r||!r[0].trim())return;nota=r[0]}
+if(!guard())return;e.target.disabled=true;try{for(const l of S.desp){if(l.scan>0)await changeStock(l.codigo,-l.scan,'salida',nota||'Verificado por escaneo',S.despRef)}flash($('#scanMsg'),'ok','Despacho registrado.');S.desp=[];renderDesp()}catch(err){e.target.disabled=false;flash($('#scanMsg'),'err','Error: '+(err.message||err))}}});
+
+/* ---------- stickers ---------- */
+function renderStk(){const n=S.stk.reduce((a,s)=>a+num(s.copias),0);$('#nStk').hidden=!n;$('#nStk').textContent=n;$('#dlX').disabled=!n||typeof XLSX==='undefined';$('#markP').disabled=!n;
+$('#stkList').innerHTML=S.stk.length?`<div class="scroll"><table class="stack"><thead><tr><th>Etiqueta</th><th class="n">Copias</th><th>Motivo</th><th></th></tr></thead><tbody>${S.stk.map(s=>`<tr><td data-l="Etiqueta"><span class="lab"><b>${esc(s.t1)}</b><br>${esc(s.t2)}<br><span class="code">${esc(s.codigo)}</span></span></td><td class="n big" data-l="Copias">${esc(s.copias)}</td><td data-l="Motivo">${esc(s.motivo)}<div class="note">${esc(fdt(s.t))}</div></td><td><button class="r" data-rm="${esc(s.id)}">Quitar</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No hay stickers pendientes.</div>'}
+$('#dlX').onclick=async()=>{const rows=[['Codigo','Texto1','Texto2','TextoCompleto']];for(const s of S.stk)for(let i=0;i<num(s.copias);i++)rows.push([s.codigo,s.t1,s.t2,s.t2?s.t1+'\n'+s.t2:s.t1]);
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'para_imprimir');const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+const dl=await use('downloads');if(!dl){flash($('#scanMsg'),'err','Descargas no disponibles en esta vista.');return}
+try{await dl.save({filename:'stickers_'+today()+'.xlsx',data:new Uint8Array(buf)});flash($('#scanMsg'),'ok','Excel listo. Impórtalo en Luck Jingle y luego marca como impresos.')}catch(err){if(err&&err.code!=='declined')flash($('#scanMsg'),'err','No se pudo descargar ('+(err.code||'error')+').')}};
+$('#markP').onclick=async()=>{const r=await ask('Marcar impresos','¿Ya se imprimieron y pegaron todos los stickers de la cola?',[]);if(!r||!guard())return;for(const s of S.stk.slice())await S.db.doc('stickers/'+s.id).update({estado:'impreso',impreso:Date.now()})};
+$('#stkList').addEventListener('click',async e=>{const id=e.target.dataset.rm;if(id&&guard())await S.db.doc('stickers/'+id).delete()});
+$('#ubAdd').onclick=async()=>{const u=$('#ubNew').value.trim();if(!u||!guard())return;await queueSticker('UB-'+safeId(u),1,'Rótulo de rack','UBIC '+u,'Escanear para mover aquí');$('#ubNew').value=''};
+
+/* ---------- productos ---------- */
+const FIELDS=[['codigo','Código propio (va en el QR)'],['t1','Texto grande: diámetro'],['t2','Texto chico: descripción'],['codFab','Código del proveedor'],['codBarras','Código de barras del fabricante'],['unidad','Unidad (caja, bolsa, lata, und)'],['grupo','Grupo (A, B, C)'],['ubic','Ubicación'],['color','Color de rollo'],['porUnidad','Stickers por unidad al recibir (0 si ya trae código)'],['min','Stock mínimo'],['hijo','Se abre en (código de la bolsa)'],['factor','Unidades por caja al abrir']];
+function renderPTable(){const ps=Object.values(S.P).sort((a,b)=>a.codigo.localeCompare(b.codigo));
+$('#pTable').innerHTML=`<thead><tr><th>Código</th><th>Diámetro</th><th>Descripción</th><th>Fábrica</th><th>Ubic.</th><th class="n">Stock</th><th></th></tr></thead><tbody>${ps.map(p=>`<tr><td data-l="Código" class="code">${esc(p.codigo)}</td><td data-l="Diámetro"><b>${esc(p.t1)}</b></td><td data-l="Descripción">${esc(p.t2)}</td><td data-l="Fábrica">${esc(p.codFab)}</td><td data-l="Ubicación">${esc(p.ubic)}</td><td class="n" data-l="Stock">${esc(num(p.stock))}</td><td><button data-ed="${esc(p.codigo)}">Editar</button></td></tr>`).join('')}</tbody>`;
+$('#ubList')?.remove();const dl=document.createElement('datalist');dl.id='ubList';dl.innerHTML=[...new Set(ps.map(p=>p.ubic).filter(Boolean))].map(u=>`<option value="${esc(u)}">`).join('');document.body.appendChild(dl)}
+function pForm(p){const isNew=!p;p=p||{unidad:'caja',porUnidad:1,stock:0};
+$('#pForm').innerHTML=`<div class="panel"><h3>${isNew?'Nuevo producto':'Editar '+esc(p.codigo)}</h3><div class="grid2" style="margin-top:8px">${FIELDS.map(([k,l])=>`<div><label for="pf-${k}">${esc(l)}</label>${k==='color'?`<select id="pf-${k}"><option value="">—</option>${Object.keys(COLORS).map(c=>`<option ${p.color===c?'selected':''}>${c}</option>`).join('')}</select>`:k==='grupo'?`<select id="pf-${k}"><option value="">—</option>${['A','B','C'].map(c=>`<option ${p.grupo===c?'selected':''}>${c}</option>`).join('')}</select>`:`<input id="pf-${k}" value="${esc(p[k]??'')}" ${k==='codigo'&&!isNew?'disabled':''} ${k==='ubic'?'list="ubList"':''} ${['porUnidad','min','factor'].includes(k)?'type="number"':''}>`}</div>`).join('')}${isNew?`<div><label for="pf-stock">Stock inicial (contado)</label><input id="pf-stock" type="number" value="0"></div>`:''}</div>
+<div class="row" style="margin-top:12px"><button class="p" id="pSave">Guardar</button>${isNew?'':'<button id="pStk">Agregar sticker a la cola</button>'}<button id="pCancel">Cerrar</button></div></div>`}
+$('#newP').onclick=()=>pForm(null);
+$('#pTable').addEventListener('click',e=>{const c=e.target.dataset.ed;if(c)pForm(S.P[c])});
+$('#pForm').addEventListener('click',async e=>{if(e.target.id==='pCancel')$('#pForm').innerHTML='';
+if(e.target.id==='pStk'){const c=$('#pf-codigo').value;if(guard()){await queueSticker(c,1,'Rotulado inicial');flash($('#pForm'),'ok','Sticker en cola.')}}
+if(e.target.id==='pSave'){if(!guard())return;const o={};for(const[k]of FIELDS)o[k]=$('#pf-'+k).value.trim();o.codigo=safeId(o.codigo);if(!o.codigo){flash($('#scanMsg'),'err','Falta el código.');return}
+for(const k of['porUnidad','min','factor'])o[k]=num(o[k]);o.hijo=o.hijo?safeId(o.hijo):'';
+const ex=S.P[o.codigo];try{if(ex){await S.db.doc('productos/'+o.codigo).update(o)}else{o.stock=num($('#pf-stock')?.value);await S.db.doc('productos/'+o.codigo).set(o);if(o.stock)await addMov('inicial',o.codigo,o.stock,'Stock inicial')}$('#pForm').innerHTML='';flash($('#scanMsg'),'ok','Producto guardado.')}catch(err){flash($('#scanMsg'),'err','No se pudo guardar: '+(err.message||err))}}});
+
+/* ---------- historial ---------- */
+const TIPOS={entrada:'Entrada',salida:'Salida',ajuste:'Ajuste',conteo:'Conteo',mover:'Movido',fracciona:'Abrir caja',reimpresion:'Reimpresión',inicial:'Inicial'};
+function renderH(){$('#hTable').innerHTML=S.movs.length?`<thead><tr><th>Fecha</th><th>Tipo</th><th>Código</th><th class="n">Cant.</th><th>Ref. / nota</th></tr></thead><tbody>${S.movs.map(m=>`<tr><td data-l="Fecha">${esc(fdt(m.t))}</td><td data-l="Tipo">${esc(TIPOS[m.tipo]||m.tipo)}</td><td data-l="Código" class="code">${esc(m.codigo)}</td><td class="n" data-l="Cantidad">${m.cant?esc((m.cant>0?'+':'')+m.cant):''}</td><td data-l="Ref.">${esc([m.ref,m.nota].filter(Boolean).join(' · '))}</td></tr>`).join('')}</tbody>`:'<tr><td class="empty">Sin movimientos aún.</td></tr>'}
+
+function renderAll(){renderStock();renderPTable();renderStk();renderH();if(S.sel)showDetail(S.P[S.sel]);if(S.tab==='despachar')renderDesp()}
+renderSrc();renderAll();
+
+/* ---------- data ---------- */
+(async()=>{const db=await use('db');if(!db){$('#status').textContent='Sin conexión a datos (inicia sesión en Claude)';return}S.db=db;
+let gotFirst=false;const timer=setTimeout(()=>{if(!gotFirst)$('#status').textContent='Los datos aún no responden; reintentando…'},10000);
+const err=e=>{clearTimeout(timer);$('#status').textContent='Error de datos: '+(e.code||'')};
+db.collection('productos').onSnapshot(s=>{gotFirst=true;if(!s.metadata.fromCache){clearTimeout(timer);$('#status').textContent='Datos al día · '+s.size+' productos'}S.P={};s.docs.forEach(d=>{S.P[d.id]={...d.data(),codigo:d.id}});renderAll()},err);
+db.collection('stickers').where('estado','==','pendiente').onSnapshot(s=>{S.stk=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.t-b.t);renderStk()},err);
+db.collection('movs').orderBy('t','desc').limit(150).onSnapshot(s=>{S.movs=s.docs.map(d=>d.data());renderH()},err);
+const user=await use('user');if(user&&typeof user.can==='function'){try{const w=await user.can('data.write');if(w===false){S.canWrite=false;$('#status').textContent+=' · solo lectura'}}catch(e){}}
+})();
+}
+</script>
+</body>
+</html>
