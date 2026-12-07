@@ -2,38 +2,47 @@ import html
 E=html.escape
 # ---------- questions: (id, topic, text, who) ----------
 Q={}
+A={}
 def q(key,text,who):
     Q.setdefault(key,[]).append((text,who))
-q('transito','¿Dónde anota Edgar lo que falta llegar de la compra del 30: cuaderno, Excel o de memoria?','Edgar')
+def a(key,text):
+    A.setdefault(key,[]).append(text)
+a('transito','Edgar lleva lo que falta llegar en un Excel y en Sisgeco queda como ingreso negativo.')
 q('transito','¿Ventas pregunta antes de ofrecer algo de la compra del 30? ¿Cuántas veces al mes se vendió algo que aún no llegaba?','Charo')
-q('kardex','El 1001 quedó en −5 kg el 23/01: ¿por qué, y qué se hace con los saldos negativos?','Rocío')
-q('kardex','El registro de inventario para SUNAT, ¿sale de Sisgeco o se arma aparte? ¿Se presenta como libro electrónico (PLE) o se muestra solo si SUNAT lo pide?','Rocío')
-q('doble','¿Nubefact permite bajar en lote los XML o un Excel de ventas, o solo uno por uno?','Daniel')
-q('doble','¿Cuánto se paga hoy por Nubefact y el plan incluye conexión por API?','Daniel')
-q('espacio','¿Cuántas toneladas se venden al mes en total? (se compran 35 a 40 t a Soldexa y se mencionaron 8 a 10 t: ¿es por semana o por mes?)','Charo')
-q('espacio','¿Cuántas toneladas caben en el almacén y cuántas hay ahora?','Edgar')
-q('c1','¿A qué hora suelen llegar los camiones? ¿Edgar puede avisar si llega uno el jueves para verlo en vivo?','Edgar')
-q('c3','Los S/ 3,000 de la licencia no coinciden con la lista de Sisgeco: ¿qué incluyen? ¿Hay cotización escrita?','Rocío')
-q('c3','¿Qué versión de Sisgeco está instalada, en cuántas PC, y si importa Excel o XML?','Rocío')
-q('c8','Hornos y lentes: marca, modelo, cantidad, estado, costo y precio mínimo de remate. ¿Hay fotos?','Edgar')
-q('sistemas','¿La contabilidad se lleva en Siscont? (Sisgeco ya tiene un puente para pasarle ventas y compras solas)','Rocío')
-q('web','¿Quién hizo la web y quién tiene el usuario y la clave del panel?','Rudy')
-q('web','¿Qué número será el WhatsApp de la empresa, quién responde, y se publican precios o "consultar"?','Charo')
-q('web','¿Solo recojo en tienda o también entrega? ¿Qué medios de pago se aceptan? ¿Aceptas tener LinkedIn y publicar?','Fernando')
-q('roles','¿Cuántas horas al día pasa Edgar recibiendo y despachando, y cuántas registrando en Sisgeco?','Edgar')
-q('roles','Mientras Wilson no está, ¿quién cubre su trabajo de chofer y carga?','Fernando')
-q('comu','Hoy, ¿cómo le llega un pedido de ventas al almacén: correo, en persona o WhatsApp? ¿Queda escrito en algún lado?','Faustino')
-q('comu','¿Todos tienen correo de la empresa? ¿Los clientes escriben a celulares personales?','Rudy')
-q('metas','¿Hoy hay metas de venta, por vendedor o por línea? ¿Quién las revisa y cada cuánto?','Fernando')
-q('equipo','¿Cuántos despachos equivocados hubo el último mes y cuánto costó cada uno (flete de vuelta, horas, nota de crédito)?','Daniel')
-q('integ','En Sisgeco, al registrar una guía o factura, ¿se puede buscar el artículo escaneando su código de barras?','Edgar')
-q('piloto','¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino?','Fernando')
+a('kardex','El −5 kg puede ser una venta antes del ingreso o un error al ingresar.')
+a('kardex','El registro de inventario se presenta a SUNAT todos los meses.')
+q('kardex','¿Sale tal cual de Sisgeco o Rocío lo arma aparte? ¿Cuántos saldos negativos hubo en el año?','Rocío')
+a('doble','Nubefact: S/ 750 al año; sí baja las ventas en lote.')
+q('doble','¿Sisgeco puede importar ese Excel de Nubefact, para no digitar venta por venta?','Rocío')
+a('espacio','Se venden 8 a 10 t por semana: 32 a 40 t al mes, casi lo mismo que se compra.')
+a('espacio','En el almacén caben unas 70 t.')
+q('espacio','¿Cuántas toneladas hay hoy en el almacén?','Edgar')
+a('c1','Los camiones no tienen horario fijo; llegan mayormente al mediodía.')
+q('c3','Los S/ 3,000 de la licencia: ¿qué incluyen? ¿Hay cotización escrita?','Tú (vas a preguntar)')
+a('c3','Sisgeco está instalado en 2 PC de contabilidad.')
+q('c8','Hornos y lentes: marca, modelo, cantidad, estado, costo y precio mínimo de remate. Fotos.','Edgar')
+a('sistemas','La contabilidad todavía no está enlazada con Siscont.')
+a('sistemas','Sisgeco está en 2 PC de contabilidad.')
+q('web','¿Quién hizo la web y quién tiene el usuario y la clave del panel?','Tú (vas a preguntar)')
+a('web','Hoy se usa el WhatsApp de Charo. Hay recojo en oficina y entrega al cliente.')
+q('web','¿Se publican precios o "consultar"? ¿Aceptas tener LinkedIn y publicar?','Fernando')
+a('roles','A Wilson lo cubren Edgar y Diego (Soldexa).')
+q('roles','Estudio de tiempos con Edgar: cuánto recibe, despacha y registra al día.','Edgar, durante el piloto')
+a('comu','El pedido le llega al almacén con la guía.')
+a('comu','Hay correos de la empresa para quienes los necesitan.')
+a('metas','No hay vendedores: venden Charo y Fernando.')
+q('equipo','¿Cuántos despachos equivocados hubo el último mes y cuánto costó cada uno?','Tú (vas a preguntar)')
+a('integ','Sí: en Sisgeco se puede buscar el artículo escaneando el código.')
+q('piloto','¿Quién lleva el celular de la oficina durante el piloto y quién opera la app: Edgar o Faustino?','Lo conversamos')
 
-def qbox(key):
-    items=Q.get(key,[])
-    if not items: return ''
-    lis=''.join(f'<li>{E(t)}<span class="who">{"Confirmar: ¿lo respondes tú?" if w=="Fernando" else "Confirmar: ¿lo responde "+E(w)+", o tú?"}</span></li>' for t,w in items)
-    return f'<div class="q"><b>Falta saber</b><ul>{lis}</ul></div>'
+def qbox(key,wide=False):
+    items=Q.get(key,[]); ans=A.get(key,[])
+    out=''
+    if ans: out+='<div class="q ok"><b>Ya respondido</b><ul>'+''.join(f'<li>{E(t)}</li>' for t in ans)+'</ul></div>'
+    if not items: return out
+    lis=''.join(f'<li>{E(t)}<span class="who">{"Confirmar: ¿lo respondes tú?" if w=="Fernando" else (E(w) if (" " in w) else "Confirmar: ¿lo responde "+E(w)+", o tú?")}</span></li>' for t,w in items)
+    qb=f'<div class="q"><b>Falta saber</b><ul>{lis}</ul></div>'
+    return f'<div class="qrow">{out}{qb}</div>' if (wide and out) else out+qb
 
 pages=[]
 def page(body,cls=''):
@@ -111,35 +120,40 @@ svg=f'''<svg viewBox="0 0 1180 570" class="fig" role="img" aria-label="Kardex de
 <line x1="60" y1="{sc(0)}" x2="1160" y2="{sc(0)}" stroke="var(--ink)" stroke-width="3"/>{g}
 <circle cx="435" cy="{sc(0)+2:.0f}" r="30" fill="none" stroke="var(--ink)" stroke-width="5"/><text x="300" y="{sc(0)+70:.0f}" class="t1" fill="var(--red)">↑ saldo −5 kg el 23/01</text>
 </svg>'''
-page(f'''<h2>Lo que muestra el Kardex: Punto Azul 1/8 (código 1001), enero</h2><p class="lead">Se vendió 5 kg más de lo que Sisgeco tenía registrado. Cuando entró la compra del 30, el negativo se tapó solo y nadie lo revisó.</p>
+page(f'''<h2>Lo que muestra el Kardex: Punto Azul 1/8 (código 1001), enero</h2><p class="lead">El saldo bajó a −5 kg: o se vendió antes de registrar el ingreso, o hubo un error al ingresar. Con la compra del 30 se tapó solo, y este registro va a SUNAT cada mes.</p>
 <div class="row"><div style="flex:2">{svg}</div><div style="flex:1">{qbox('kardex')}</div></div>''')
 
 # 5 doble digitación
-page(f'''<h2>Las ventas se escriben dos veces</h2><p class="lead">Sisgeco solo puede emitir facturas con Close 2 U o The Factory HKA. Como se factura en Nubefact, Edgar vuelve a escribir cada salida.</p>
+page(f'''<h2>Las ventas se escriben dos veces</h2><p class="lead">Sisgeco solo emite facturas con Close 2 U o The Factory HKA. Como se factura en Nubefact, Edgar vuelve a escribir cada salida.</p>
 <div class="cmp"><div class="bad"><h3>Hoy</h3><div class="flow"><span>Daniel factura en Nubefact</span><i>→</i><span>Edgar copia la factura a Sisgeco, días después</span><i>→</i><span>Kardex atrasado</span></div><p><b>2 veces</b> se escribe lo mismo</p></div>
 <div class="good"><h3>Conectado</h3><div class="flow"><span>Se factura una vez</span><i>→</i><span>El stock baja solo</span><i>→</i><span>Kardex al día</span></div><p><b>1 vez</b> y nadie copia</p></div></div>
-{qbox('doble')}''')
+{qbox('doble',True)}''')
 
 # 6 espacio / cobertura
 svg=f'''<svg viewBox="0 0 1180 300" class="fig" role="img" aria-label="Código 1001: se vendieron 4,800 kg en enero y quedaron 8,995 kg al 31 de enero, casi dos meses de venta guardados">
-<text x="0" y="60" class="t1">Vendido en enero</text><rect x="330" y="20" width="{4800/9000*780:.0f}" height="60" rx="8" fill="var(--mut)"/><text x="{340+4800/9000*780:.0f}" y="62" class="t1">4,800 kg</text>
-<text x="0" y="170" class="t1">Guardado al 31 ene</text><rect x="330" y="130" width="{8995/9000*780:.0f}" height="60" rx="8" fill="var(--blu)"/><text x="{340+780:.0f}" y="172" class="t1">8,995</text>
+<text x="0" y="60" class="t1">1001: venta enero</text><rect x="330" y="20" width="{4800/9000*780:.0f}" height="60" rx="8" fill="var(--mut)"/><text x="{340+4800/9000*780:.0f}" y="62" class="t1">4,800 kg</text>
+<text x="0" y="170" class="t1">1001: stock 31 ene</text><rect x="330" y="130" width="{8995/9000*780:.0f}" height="60" rx="8" fill="var(--blu)"/><text x="1100" y="172" text-anchor="end" class="t1" fill="#fff">8,995 kg</text>
 <line x1="{330+4800/9000*780:.0f}" y1="10" x2="{330+4800/9000*780:.0f}" y2="210" stroke="var(--red)" stroke-width="4" stroke-dasharray="10 8"/>
-<text x="330" y="260" class="t1" fill="var(--red)">≈ 1.9 meses de venta guardados en un solo producto</text>
+<text x="330" y="260" class="t1" fill="var(--red)">≈ 1.9 meses de venta guardados en este producto</text>
 </svg>'''
-page(f'''<h2>Comprar más de lo que se vende ocupa espacio y plata</h2><p class="lead">Soldexa exige 35 a 40 t al mes y el almacén ya está ajustado. Con números por producto se puede negociar: "compro esto porque vendo esto".</p>
-{svg}{qbox('espacio')}''')
+cap=f'''<svg viewBox="0 0 1180 250" class="fig" role="img" aria-label="Capacidad del almacén 70 t; se compran 35 a 40 t y se venden 32 a 40 t al mes">
+<text x="0" y="50" class="t1">Cabe en el almacén</text><rect x="330" y="15" width="780" height="54" rx="8" fill="none" stroke="var(--ink)" stroke-width="3"/><text x="1090" y="52" text-anchor="end" class="t1">70 t</text>
+<text x="0" y="130" class="t1">Compra al mes</text><rect x="330" y="95" width="{35/70*780:.0f}" height="54" rx="8" fill="var(--blu)"/><rect x="{330+35/70*780:.0f}" y="95" width="{5/70*780:.0f}" height="54" fill="var(--blu)" opacity=".45"/><text x="{345+40/70*780:.0f}" y="132" class="t1">35–40 t</text>
+<text x="0" y="210" class="t1">Venta al mes</text><rect x="330" y="175" width="{32/70*780:.0f}" height="54" rx="8" fill="var(--mut)"/><rect x="{330+32/70*780:.0f}" y="175" width="{8/70*780:.0f}" height="54" fill="var(--mut)" opacity=".45"/><text x="{345+40/70*780:.0f}" y="212" class="t1">32–40 t</text>
+</svg>'''
+page(f'''<h2>En total se vende lo que se compra; el problema es la mezcla</h2><p class="lead">Venta de 8 a 10 t por semana y compra de 35 a 40 t al mes van casi parejas. Pero el almacén cabe 70 t: unos dos meses de compra. Si un producto se acumula, como el 1001, quita espacio a otros.</p>
+<div class="row"><div style="flex:2">{cap}{svg}</div><div style="flex:1">{qbox('espacio')}</div></div>''')
 
 
 F=['Vende','Cobra','Factura','Recibe','Registra','Despacha','Maneja','Contab.','Admin']
-P=[('Fernando','Gerente',[],'Equivalencias de códigos solo en su memoria'),
-('Charo','Comercial',['Vende','Cobra'],'Vende y cobra'),
+P=[('Fernando','Gerente',['Vende'],'Vende; equivalencias solo en su memoria'),
+('Charo','Comercial',['Vende','Cobra'],'Vende, cobra, WhatsApp personal = de la empresa'),
 ('Génesis','Asistente',['Vende'],''),
 ('Daniel','Facturación',['Factura'],''),
-('Edgar','Inventario',['Recibe','Registra','Despacha'],'Recibe, registra y despacha: nadie revisa su registro'),
+('Edgar','Inventario',['Recibe','Registra','Despacha','Maneja'],'Recibe, registra, despacha y cubre a Wilson'),
 ('Faustino','Almacén',['Despacha'],''),
 ('Rolo','Chofer',['Despacha','Maneja'],'Verifica su propia carga'),
-('Wilson','No disponible',['Maneja'],'Hoy lo cubren otros'),
+('Wilson','No disponible',['Maneja'],'Lo cubren Edgar y Diego (Soldexa)'),
 ('Rocío','Contadora',['Contab.'],''),
 ('Rudy','Asistente contable',['Contab.','Admin'],'Tres funciones a la vez')]
 hd=''.join(f'<th class="rc">{E(f)}</th>' for f in F)
@@ -169,7 +183,7 @@ svg=f"""<svg viewBox="0 0 1180 560" class="fig" role="img" aria-label="Hoy: las 
 <text x="260" y="40" text-anchor="middle" class="t1">Hoy</text><text x="900" y="40" text-anchor="middle" class="t1">Ordenado</text>
 <g class="t2"><line x1="40" y1="540" x2="100" y2="540" {sty['c']}/><text x="110" y="548" class="t2">correo</text><line x1="230" y1="540" x2="290" y2="540" {sty['p']}/><text x="300" y="548" class="t2">subir y bajar en persona</text><line x1="700" y1="540" x2="760" y2="540" {sty['w']}/><text x="770" y="548" class="t2">WhatsApp personal</text></g>
 </svg>"""
-page(f"""<h2>Cómo se comunica hoy el equipo</h2><p class="lead">No hay un canal interno: todo va por correo, subiendo y bajando en persona, o por WhatsApp personales. No queda registro de quién pidió qué, y los clientes quedan en celulares personales.</p>
+page(f"""<h2>Cómo se comunica hoy el equipo</h2><p class="lead">El pedido baja al almacén con la guía. Lo demás va por correo, en persona o por WhatsApp personal, y los clientes escriben al celular de Charo. No queda registro de quién pidió qué ni cuándo.</p>
 <div class="row"><div style="flex:2.1">{svg}<div class="rec" style="font-size:15.5pt;padding:3mm 4mm"><b>¿Hace falta Slack?</b> Por ahora no: la mitad del equipo no está frente a una computadora y todos ya usan WhatsApp. Falta que cada pedido quede registrado con su estado. Slack Pro costaría unos US$ 870 a 1,050 al año para 10 personas.</div></div><div style="flex:1">{qbox('comu')}</div></div>""")
 
 # 7 comparativa
@@ -216,7 +230,7 @@ D=[
  'Medir meses de cobertura por producto para negociar el mínimo con Soldexa.',
  'Rematar hornos y lentes por WhatsApp, la web y clientes mineros.',
  'Más espacio o almacén externo, solo si los números lo justifican.','c8'),
-('Roles mezclados','Edgar recibe, registra y despacha; Rolo carga y verifica su carga.',
+('Roles mezclados','Edgar recibe, registra, despacha y cubre a Wilson; Rolo carga y verifica su carga.',
  'Que cuente otra persona: el conteo semanal no lo hace quien recibe. Ordenar qué va primero en el día.',
  'La app guarda quién hizo cada movimiento; el despacho lo verifica alguien distinto a quien lo preparó.',
  'Un apoyo en almacén para que Edgar se dedique a registrar y controlar.','roles'),
@@ -228,7 +242,7 @@ D=[
 def blk(i,d):
     t,qp,a,b,c,qk=d
     return f'''<div class="blk"><div class="bh"><span class="p">{i+1}</span><h3>{E(t)}</h3></div><p class="qp">{E(qp)}</p>
-<div class="opts"><div class="o g"><span>Sin gastar</span>{E(a)}</div><div class="o b"><span>Gasto bajo</span>{E(b)}</div><div class="o r"><span>Inversión</span>{E(c)}</div></div>{qbox(qk) if qk else ''}</div>'''
+<div class="opts"><div class="o g"><span>Sin gastar</span>{E(a)}</div><div class="o b"><span>Gasto bajo</span>{E(b)}</div><div class="o r"><span>Inversión</span>{E(c)}</div></div>{qbox(qk,True) if qk else ''}</div>'''
 for k in range(0,10,2):
     page(f'<p class="kick">Formas de mejorar · {k+1} y {k+2} de 10</p>'+blk(k,D[k])+blk(k+1,D[k+1]),'two')
 
@@ -245,7 +259,7 @@ page(f'''<h2>Sistemas: cuatro caminos</h2><table class="cmpT sm"><thead><tr><th>
 # metas
 rows=[('Ventas','Toneladas y S/ por línea','Nubefact','Semanal'),('Meses de cobertura','Stock ÷ venta del mes','Sisgeco + Nubefact','Mensual'),('Stock parado','Sin venta en 6 meses','Sisgeco','Mensual'),('Exactitud','% contado donde físico = registro','App','Semanal'),('Atraso de registro','Días entre guía y Sisgeco','Sisgeco','Semanal'),('Errores de despacho','Diámetro o cantidad equivocados','App + reclamos','Semanal'),('Pedido a despacho','% entregado en la fecha prometida','App','Semanal')]
 tr=''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td>{E(d)}</td></tr>' for a,b,c,d in rows)
-page(f"""<h2>Cómo medir metas: una hoja por semana</h2><p class="lead">Pocos números, cada uno sacado de algo que ya existe. Las primeras semanas del piloto dan el punto de partida; recién ahí se ponen metas.</p>
+page(f"""<h2>Cómo medir metas: una hoja por semana</h2><p class="lead">No hay vendedores (venden Charo y tú), así que las metas van por línea y por cliente, no por vendedor. Las primeras semanas del piloto dan el punto de partida.</p>
 <div class="row"><div style="flex:2"><table class="cmpT sm"><thead><tr><th>Qué</th><th>Cómo se mide</th><th>De dónde sale</th><th>Cada cuánto</th></tr></thead><tbody>{tr}</tbody></table></div><div style="flex:1">{qbox('metas')}</div></div>""")
 # impresora y lector
 page(f"""<h2>¿Impresora grande y lector inalámbrico?</h2><p class="lead">Precios de referencia en tiendas peruanas, diciembre 2026. Se confirman al comprar.</p>
@@ -256,7 +270,7 @@ page(f"""<h2>¿Impresora grande y lector inalámbrico?</h2><p class="lead">Preci
 <tr><td><b>Total</b></td><td></td><td style="white-space:nowrap"><b>≈ S/ 1,600–1,950</b></td></tr></tbody></table></div>
 <div style="flex:1"><div class="rec" style="margin-top:0"><b>¿Se paga solo?</b> Beneficio al mes = despachos equivocados evitados × lo que cuesta cada uno, + horas de digitación ahorradas. El piloto mide cuántos errores hay con la mini impresora, que ya funciona. Si se compra algo antes, primero el lector: es lo que acelera recibir y despachar.</div>{qbox('equipo')}</div></div>""")
 # integración
-svg2="""<svg viewBox="0 0 1180 420" class="fig" role="img" aria-label="El sticker QR se lee con el lector; el lector escribe el código en la app o directo en Sisgeco. Sisgeco exporta Excel a la app; de la app a Sisgeco depende de si Sisgeco importa.">
+svg2="""<svg viewBox="0 0 1180 420" class="fig" role="img" aria-label="El sticker QR se lee con el lector; el lector escribe el código en la app o directo en Sisgeco, confirmado. Sisgeco exporta Excel a la app; de la app a Sisgeco depende de si Sisgeco importa.">
 <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--grn)"/></marker><marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--red)"/></marker></defs>
 <g fill="var(--bg)" stroke="var(--ink)" stroke-width="3"><rect x="10" y="155" width="260" height="110" rx="14"/><rect x="320" y="155" width="270" height="110" rx="14"/><rect x="660" y="20" width="360" height="110" rx="14"/><rect x="660" y="290" width="360" height="110" rx="14"/></g>
 <text x="30" y="203" class="t1">Sticker QR</text><text x="30" y="243" class="t2">código 1001</text>
@@ -268,15 +282,15 @@ svg2="""<svg viewBox="0 0 1180 420" class="fig" role="img" aria-label="El sticke
 <path d="M940,132V284" stroke="var(--red)" stroke-width="5" fill="none" stroke-dasharray="12 8" marker-end="url(#a5)"/><text x="955" y="222" class="t2" fill="var(--red)">¿importa?</text>
 </svg>"""
 page(f"""<h2>¿Se conecta con Sisgeco?</h2><p class="lead">El lector funciona como un teclado: escribe el código donde esté el cursor. Por eso sirve en la app y también directo en Sisgeco, si el QR lleva el código de Sisgeco (por ejemplo 1001).</p>
-<div class="row"><div style="flex:1.8">{svg2}</div><div style="flex:1"><div class="rec" style="margin-top:0">Evita elegir mal el diámetro al digitar. <b>No</b> evita registrar: alguien sigue ingresando la guía. Para que se registre solo, Sisgeco tiene que importar movimientos o emitir las facturas.</div>{qbox('integ')}</div></div>""")
+<div class="row"><div style="flex:1.8">{svg2}</div><div style="flex:1"><div class="rec" style="margin-top:0"><b>Confirmado:</b> Sisgeco busca el artículo al escanear el código. Evita elegir mal el diámetro al digitar. <b>No</b> evita registrar: alguien sigue ingresando la guía. Para que se registre solo, Sisgeco tiene que importar movimientos o emitir las facturas.</div>{qbox('integ')}</div></div>""")
 
 # 14 ventas online
 steps=['Web, WhatsApp, LinkedIn','Pedido único','Inventario al día','Factura sin copiar','Recojo en la fecha elegida']
 fl=''.join(f'<span>{E(s)}</span>'+('<i>→</i>' if i<len(steps)-1 else '') for i,s in enumerate(steps))
-page(f'''<h2>Vender por internet, conectado al almacén</h2><p class="lead">La web interempresas.com.pe ya existe, con unos 163 productos, pero sin precios, sin hornos ni lentes y desactualizada.</p>
+page(f'''<h2>Vender por internet, conectado al almacén</h2><p class="lead">La web interempresas.com.pe ya existe, con unos 163 productos, pero sin precios, sin hornos ni lentes y desactualizada. El WhatsApp que se publica es el personal de Charo.</p>
 <div class="flow wide">{fl}</div>
 <div class="phase"><div><b>Enero · S/ 0</b>WhatsApp Business, Google, LinkedIn, liquidación</div><div><b>Feb–mar</b>Web en orden, recojo con fecha</div><div><b>Abr–jun</b>Pedidos conectados al inventario</div><div><b>2.° semestre</b>Todo conectado</div></div>
-{qbox('web')}''')
+{qbox('web',True)}''')
 
 # 15 piloto
 page(f'''<h2>Antes de comprar la impresora grande</h2><p class="lead">La mini impresora ya imprime los stickers y el celular los lee. Primero hay que medir dónde está el problema; después se decide qué comprar.</p>
@@ -304,6 +318,8 @@ p{margin:0 0 3mm}
 .fig .t1{font:700 30px "Barlow Condensed",sans-serif;fill:var(--ink)}.fig .t2{font:500 25px Barlow,sans-serif;fill:var(--mut)}.fig .pin{font:700 28px Barlow;fill:#fff}
 .row{display:flex;gap:8mm;align-items:flex-start}
 .q{background:var(--yelT);border-left:3mm solid var(--yel);border-radius:3mm;padding:3mm 5mm;font-size:16pt;margin-top:3mm}
+.qrow{display:flex;gap:4mm;align-items:stretch}.qrow>.q{flex:1}
+.q.ok{background:var(--grnT);border-left-color:var(--grn)}
 .q b{font:700 18pt "Barlow Condensed";text-transform:uppercase;letter-spacing:.05em}
 .q ul{margin:1mm 0 0;padding-left:6mm}.q li{margin-bottom:2mm}
 .q .who{display:block;font-weight:700;font-size:14pt;color:#6b5000}
@@ -356,12 +372,13 @@ doc=f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="v
 <style>{css}</style></head><body>{''.join(pages)}</body></html>'''
 open('/home/user/SerumApp/plan-almacen/papa/index.html','w').write(doc)
 # whatsapp list
-lines=[];n=1
+lines=['Preguntas que quedan pendientes (actualizado con tus respuestas)','']; n=1
 titles={'transito':'Mercadería en tránsito','kardex':'Kardex y SUNAT','doble':'Facturación (Nubefact)','espacio':'Compras y espacio','c1':'Recepción','c3':'Sisgeco','c8':'Remate','sistemas':'Contabilidad','web':'Web y ventas por internet','piloto':'Piloto','roles':'Roles en el equipo','comu':'Comunicación interna','metas':'Metas','equipo':'Impresora y lector','integ':'Conexión con Sisgeco'}
 for k in ['transito','kardex','doble','espacio','roles','comu','c1','c3','c8','sistemas','metas','equipo','integ','web','piloto']:
+    if not Q.get(k): continue
     lines.append(f'*{titles[k]}*')
     for t,w in Q[k]:
-        who='¿Lo respondes tú?' if w=='Fernando' else f'¿Lo responde {w}, o tú?'
+        who='¿Lo respondes tú?' if w=='Fernando' else (w if ' ' in w else f'¿Lo responde {w}, o tú?')
         lines.append(f'{n}. {t} ({who})');n+=1
     lines.append('')
 open('/home/user/SerumApp/plan-almacen/papa/preguntas_whatsapp.txt','w').write('\n'.join(lines))
